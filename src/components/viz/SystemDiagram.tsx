@@ -4,7 +4,9 @@ import {
   BODY_META,
   CHANNEL_DIRECTION,
   CHANNEL_LABEL,
+  MOTOR_CHANNELS,
   PROCESSOR_META,
+  SENSORY_CHANNELS,
   type Channel,
   type MotorChannel,
   type ProcessorId,
@@ -269,6 +271,7 @@ export function SystemDiagram({
 }: SystemDiagramProps) {
   const wide = useMediaQuery('(min-width: 880px)')
   const showHubert = state.hubertRevealed
+  const remoteBrain = state.yorickLocation === 'vat'
 
   const layout = useMemo(() => {
     if (wide) {
@@ -312,7 +315,7 @@ export function SystemDiagram({
         aria-label={`System diagram. ${report.headline}. ${report.detail} ${report.bodyAction}`}
       >
         {/* Links are drawn beneath the entities. */}
-        {bodyId && (
+        {bodyId && remoteBrain && (
           <g>
             {(['yorick', 'hubert'] as ProcessorId[]).map((pid) => {
               if (pid === 'hubert' && !showHubert) return null
@@ -360,29 +363,35 @@ export function SystemDiagram({
         {/* Hypothetical second body */}
         {state.secondBodyConnected && state.secondBodyProcessor && (
           <g>
-            <ChannelLink
-              from={pointFor(state.secondBodyProcessor)}
-              to={layout.second}
-              channel="movement"
-              intact
-              live
-              animated={animated}
-              color={PROCESSOR_META[state.secondBodyProcessor].color}
-            />
-            <ChannelLink
-              from={layout.second}
-              to={pointFor(state.secondBodyProcessor)}
-              channel="vision"
-              intact
-              live
-              animated={animated}
-              color={PROCESSOR_META[state.secondBodyProcessor].color}
-            />
+            {SENSORY_CHANNELS.map((channel) => (
+              <ChannelLink
+                key={`second-${channel}`}
+                from={layout.second}
+                to={pointFor(state.secondBodyProcessor!)}
+                channel={channel}
+                intact={state.channels[channel]}
+                live={state.channels[channel]}
+                animated={animated}
+                color={PROCESSOR_META[state.secondBodyProcessor!].color}
+              />
+            ))}
+            {MOTOR_CHANNELS.map((channel) => (
+              <ChannelLink
+                key={`second-${channel}`}
+                from={pointFor(state.secondBodyProcessor!)}
+                to={layout.second}
+                channel={channel}
+                intact={state.channels[channel]}
+                live={state.motorEnabled && state.channels[channel]}
+                animated={animated}
+                color={PROCESSOR_META[state.secondBodyProcessor!].color}
+              />
+            ))}
           </g>
         )}
 
         {/* Master switch sits on the efferent bundle */}
-        {bodyId && showHubert && (
+        {bodyId && showHubert && remoteBrain && (
           <MasterSwitchGlyph
             at={motorMid}
             active={state.activeProcessor}
@@ -392,15 +401,17 @@ export function SystemDiagram({
         )}
 
         {/* Entities */}
-        <g transform={`translate(${layout.yorick.x} ${layout.yorick.y})`}>
-          <BrainVatGlyph
-            color={PROCESSOR_META.yorick.color}
-            active
-            animated={animated}
-            label="YORICK"
-            sublabel={yorickReport.agency}
-          />
-        </g>
+        {remoteBrain && (
+          <g transform={`translate(${layout.yorick.x} ${layout.yorick.y})`}>
+            <BrainVatGlyph
+              color={PROCESSOR_META.yorick.color}
+              active
+              animated={animated}
+              label="YORICK"
+              sublabel={yorickReport.agency}
+            />
+          </g>
+        )}
 
         {showHubert && (
           <g transform={`translate(${layout.hubert.x} ${layout.hubert.y})`}>
@@ -422,10 +433,15 @@ export function SystemDiagram({
               alive
               responsive={report.liveMotor.length > 0}
               animated={animated}
-              antennae
+              antennae={remoteBrain}
+              brainPresent={!remoteBrain && bodyId === 'hamlet'}
               label={BODY_META[bodyId].name.toUpperCase()}
               sublabel={
-                report.liveMotor.length > 0 ? 'Under control' : 'Alive, unresponsive'
+                !remoteBrain && bodyId === 'hamlet'
+                  ? 'Yorick inside; ordinary arrangement'
+                  : report.liveMotor.length > 0
+                    ? 'Under control'
+                    : 'Alive, unresponsive'
               }
             />
           </g>

@@ -1,8 +1,8 @@
-﻿import type { ComponentType } from 'react'
+﻿import { useState, type ComponentType } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { CHAPTERS, CHAPTERS_BY_ID } from '../data/chapters'
 import { CONCEPTS_BY_ID } from '../data/concepts'
-import { Button, Pill } from '../components/ui/primitives'
+import { Button, Pill, TaskGuide } from '../components/ui/primitives'
 import { useProgress } from '../state/progress'
 import { cn } from '../lib/cn'
 import Chapter1 from './chapters/Chapter1'
@@ -35,8 +35,14 @@ export default function StoryMode() {
   const next = index < CHAPTERS.length - 1 ? CHAPTERS[index + 1] : null
   const Body = BODIES[id]
   const isDone = progress.chaptersCompleted.includes(id)
+  const [skipWarning, setSkipWarning] = useState(false)
+  const hasPrediction = Boolean(progress.predictions[chapter.predictionId])
 
   const finish = () => {
+    if (!hasPrediction && !skipWarning) {
+      setSkipWarning(true)
+      return
+    }
     completeChapter(id)
     if (next) navigate(`/story/${next.id}`)
     else navigate('/assessment')
@@ -44,14 +50,33 @@ export default function StoryMode() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
-      {/* Chapter rail */}
+      {/* Mobile chapter picker */}
+      <div className="mb-6 sm:hidden">
+        <label htmlFor="chapter-picker" className="mb-2 block text-sm font-medium text-slate-200">
+          Chapter {chapter.number} of {CHAPTERS.length}
+        </label>
+        <select
+          id="chapter-picker"
+          value={id}
+          onChange={(event) => navigate(`/story/${event.target.value}`)}
+          className="w-full rounded-xl border border-slate-400/25 bg-[#0c1222] px-4 py-3 text-sm text-slate-100"
+        >
+          {CHAPTERS.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.number}. {item.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Desktop chapter rail */}
       <nav aria-label="Chapters" className="mb-10">
-        <ol className="flex gap-1.5 overflow-x-auto pb-2 [scrollbar-width:thin]">
+        <ol className="hidden gap-1.5 overflow-x-auto pb-2 [scrollbar-width:thin] sm:flex">
           {CHAPTERS.map((c) => {
             const done = progress.chaptersCompleted.includes(c.id)
             const current = c.id === id
             return (
-              <li key={c.id} className="min-w-0 flex-1">
+              <li key={c.id} className="shrink-0 lg:min-w-0 lg:flex-1">
                 <Link
                   to={`/story/${c.id}`}
                   aria-current={current ? 'step' : undefined}
@@ -117,6 +142,17 @@ export default function StoryMode() {
         </div>
       </header>
 
+      <TaskGuide
+        className="mb-8"
+        title="Four steps in this chapter"
+        steps={[
+          'Choose an answer.',
+          'Use the interactive setup.',
+          'Read what happened.',
+          'Decide whether your answer changed.',
+        ]}
+      />
+
       {/* Chapter body */}
       <Body />
 
@@ -154,6 +190,12 @@ export default function StoryMode() {
           <Button variant="primary" onClick={finish}>
             {next ? `Mark complete and continue →` : 'Finish and take the assessment →'}
           </Button>
+          {skipWarning && !hasPrediction && (
+            <div className="w-full rounded-xl border border-amber-400/30 bg-amber-400/[0.06] p-3 text-sm text-amber-100 sm:max-w-md">
+              You have not answered this chapter’s question yet. Answer it above, or
+              press the button again to skip and continue.
+            </div>
+          )}
         </div>
       </nav>
     </div>

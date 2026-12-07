@@ -1,27 +1,61 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import { useProgress } from '../../state/progress'
 import { Button } from '../ui/primitives'
 
 export const SECTIONS = [
-  { to: '/', label: 'Introduction', short: 'Intro' },
-  { to: '/story', label: 'Story Mode', short: 'Story' },
-  { to: '/lab', label: 'Identity Laboratory', short: 'Lab' },
-  { to: '/theories', label: 'Theory Explorer', short: 'Theories' },
-  { to: '/concepts', label: 'Concept Map', short: 'Concepts' },
-  { to: '/assessment', label: 'Knowledge Assessment', short: 'Assessment' },
-  { to: '/guide', label: 'Instructor Guide', short: 'Guide' },
+  { to: '/', label: 'Start here' },
+  { to: '/story', label: 'Learn the story' },
+  { to: '/lab', label: 'Try the lab' },
+  { to: '/theories', label: 'Compare ideas' },
+  { to: '/concepts', label: 'Review concepts' },
+  { to: '/assessment', label: 'Check your learning' },
+  { to: '/guide', label: 'Instructor guide' },
 ]
 
 export function Nav() {
   const { progress, setMotion, resetAll } = useProgress()
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  const menuRef = useRef<HTMLDivElement>(null)
+  const current = SECTIONS.find((s) =>
+    s.to === '/' ? pathname === '/' : pathname.startsWith(s.to),
+  ) ?? SECTIONS[0]
+
+  useEffect(() => {
+    setMenuOpen(false)
+    setSettingsOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen && !settingsOpen) return
+    const close = (event: KeyboardEvent | MouseEvent) => {
+      if (event instanceof KeyboardEvent && event.key === 'Escape') {
+        setMenuOpen(false)
+        setSettingsOpen(false)
+      }
+      if (
+        event instanceof MouseEvent &&
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node)
+      ) {
+        setMenuOpen(false)
+        setSettingsOpen(false)
+      }
+    }
+    document.addEventListener('keydown', close)
+    document.addEventListener('mousedown', close)
+    return () => {
+      document.removeEventListener('keydown', close)
+      document.removeEventListener('mousedown', close)
+    }
+  }, [menuOpen, settingsOpen])
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-400/12 bg-[#04060e]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+      <div ref={menuRef} className="relative mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
         <NavLink
           to="/"
           className="group flex shrink-0 items-center gap-2.5"
@@ -37,7 +71,7 @@ export function Nav() {
 
         <nav
           aria-label="Main sections"
-          className="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="hidden min-w-0 flex-1 justify-center gap-1 lg:flex"
         >
           {SECTIONS.map((s) => {
             const active =
@@ -53,17 +87,34 @@ export function Nav() {
                     : 'text-slate-400 hover:bg-slate-100/5 hover:text-slate-200',
                 )}
               >
-                <span className="hidden lg:inline">{s.label}</span>
-                <span className="lg:hidden">{s.short}</span>
+                {s.label}
               </NavLink>
             )
           })}
         </nav>
 
-        <div className="relative shrink-0">
+        <div className="ml-auto flex min-w-0 items-center gap-2 lg:ml-0">
+          <span className="truncate text-sm font-medium text-slate-300 lg:hidden">
+            {current.label}
+          </span>
           <button
             type="button"
-            onClick={() => setSettingsOpen((v) => !v)}
+            onClick={() => {
+              setMenuOpen((v) => !v)
+              setSettingsOpen(false)
+            }}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="rounded-lg border border-slate-400/25 px-3 py-2 text-sm text-slate-200 lg:hidden"
+          >
+            Menu
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSettingsOpen((v) => !v)
+              setMenuOpen(false)
+            }}
             aria-expanded={settingsOpen}
             aria-label="Settings"
             className="rounded-lg border border-slate-400/20 px-2.5 py-2 text-slate-400 transition-colors hover:border-slate-300/35 hover:text-slate-200"
@@ -79,8 +130,41 @@ export function Nav() {
             </svg>
           </button>
 
+          {menuOpen && (
+            <nav
+              id="mobile-menu"
+              aria-label="Main menu"
+              className="glass absolute right-4 top-full mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-3 shadow-2xl shadow-black/60 lg:hidden"
+            >
+              <p className="px-3 py-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                Go to
+              </p>
+              <div className="grid gap-1">
+                {SECTIONS.map((section, index) => (
+                  <NavLink
+                    key={section.to}
+                    to={section.to}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex items-center gap-3 rounded-xl px-3 py-3 text-sm',
+                        isActive
+                          ? 'bg-cyan-400/12 text-cyan-100'
+                          : 'text-slate-300 hover:bg-slate-100/5',
+                      )
+                    }
+                  >
+                    <span className="grid h-6 w-6 place-items-center rounded-full border border-slate-400/25 text-xs text-slate-400">
+                      {index + 1}
+                    </span>
+                    {section.label}
+                  </NavLink>
+                ))}
+              </div>
+            </nav>
+          )}
+
           {settingsOpen && (
-            <div className="glass absolute right-0 top-full mt-2 w-72 rounded-xl p-4 shadow-2xl shadow-black/60">
+            <div className="glass absolute right-4 top-full mt-2 w-72 rounded-xl p-4 shadow-2xl shadow-black/60 sm:right-6">
               <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-400">
                 Settings
               </p>

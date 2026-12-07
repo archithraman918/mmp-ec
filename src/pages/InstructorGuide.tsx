@@ -4,12 +4,12 @@ import { CHAPTERS } from '../data/chapters'
 import { QUIZ } from '../data/assessment'
 
 const OBJECTIVES = [
-  'Distinguish three questions the essay deliberately runs together: where a person’s parts are, where their point of view is centred, and where the person is.',
-  'State the four main criteria of personal identity and name a case from the essay that counts decisively against each one.',
-  'Separate numerical identity from qualitative similarity, and explain why a perfect duplicate is a problem for identity rather than a solution.',
-  'Explain what functionalism is a theory of, and why it does not by itself answer the question Dennett is asking.',
-  'Distinguish consciousness from agency using the essay’s closing scene.',
-  'Say precisely what the parallel run of Yorick and Hubert does and does not establish.',
+  'Separate the location of the brain, the location of a point of view, and the location of a person.',
+  'Compare bodily, brain, and psychological continuity as views of personal identity.',
+  'Explain the difference between being the same thing and being exactly alike.',
+  'Explain why functionalism is a theory of mental states, not a test of personal identity.',
+  'Separate receiving experience from controlling a body.',
+  'State what matching behavior does and does not show.',
 ]
 
 const DEMO = [
@@ -72,9 +72,9 @@ const MISCONCEPTIONS = [
       'The text is explicit that the parallel run did not prove the functional structure had been copied, only that the empirical support was encouraging. Nothing about consciousness follows from behavioural match.',
   },
   {
-    wrong: 'Being disconnected from a body ends consciousness.',
+    wrong: 'The story proves that disconnection either ends or preserves consciousness in real systems.',
     right:
-      'In the essay it plainly does not. Dennett is awake, frightened, reasoning and even drafting a journal article while disembodied. What ends is his point of view on the world and his capacity to act.',
+      'The thought experiment asks us to imagine Dennett continuing to think while disconnected. That narrative premise is not evidence about real nervous systems.',
   },
 ]
 
@@ -83,7 +83,7 @@ const DISCUSSION = [
   'He says the two-places-at-once answer became less interesting the more obviously true it got. Is that a sign that the question was confused, or that he answered a different question from the one he asked?',
   'Chapter five has nearly every criterion agreeing that Dennett survived the body swap. What exactly does a criterion have to give up to get that case right — and does that concession make Hubert inevitable?',
   'If you cannot tell which processor is driving, and neither can the person, does brain continuity still pick out a fact? What would it take for an undetectable fact to still be a fact?',
-  'The passenger in the final scene is conscious, has intentions, and has no agency. Is it a person? Is it the same person as the one speaking? Do those two questions come apart?',
+  'The passenger in the final scene reports experience and intentions but has no control of the body. Is it a person? Is it the same person as the one speaking? Do those questions come apart?',
   'Dennett’s objections to there being two of him are mostly social: his wife, his salary, the embarrassment. Is that a failure of philosophical nerve, or is it a serious proposal about what personal identity is for?',
 ]
 
@@ -93,7 +93,7 @@ export default function InstructorGuide() {
       <SectionHeading
         eyebrow="For teaching"
         title="Instructor Guide and Sources"
-        lede="This tool was built for Rutgers Philosophy 329: Minds, Machines and Persons, and is designed to work either as a projected 10–15 minute classroom demonstration or as independent study and exam revision. It requires no accounts, no installation and no network connection after the first load."
+        lede="Use this as a 10–15 minute classroom demonstration or a 30–45 minute independent activity. It needs no account and stores work only on the student’s device."
       />
 
       <div className="space-y-10">
@@ -160,12 +160,12 @@ export default function InstructorGuide() {
                 Recommended order
               </p>
               <ol className="space-y-1.5 text-sm leading-relaxed text-slate-300">
-                <li>1. Pre-test in the assessment, before anything else.</li>
-                <li>2. Story Mode, all seven chapters in order (10–15 min).</li>
-                <li>3. Theory Explorer, to systematise what the chapters showed.</li>
-                <li>4. Main assessment and reflections.</li>
-                <li>5. Post-test, then the summary to see what to review.</li>
-                <li>6. Concept Map as a revision reference before the exam.</li>
+                <li>1. Six-question baseline (about 4 minutes).</li>
+                <li>2. Seven story chapters (about 15 minutes).</li>
+                <li>3. Three guided laboratory challenges (about 8 minutes).</li>
+                <li>4. Main assessment and short reflections (about 10 minutes).</li>
+                <li>5. Post-test and learning summary (about 5 minutes).</li>
+                <li>6. Use Compare Ideas and Key Concepts when review is needed.</li>
               </ol>
             </div>
             <div>

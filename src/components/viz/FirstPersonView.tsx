@@ -3,6 +3,7 @@ import {
   CHANNEL_DIRECTION,
   CHANNEL_LABEL,
   type Channel,
+  type ProcessorId,
   type SimulationState,
   type SystemReport,
 } from '../../sim/model'
@@ -128,16 +129,19 @@ export function FirstPersonView({
   state,
   report,
   animated,
+  processorId = 'yorick',
   className,
 }: {
   scene: Scene
   state: SimulationState
   report: SystemReport
   animated: boolean
+  processorId?: ProcessorId
   className?: string
 }) {
-  const vision = state.channels.vision && state.connectedBody !== null && state.sensoryToYorick
-  const hearing = state.channels.hearing && state.connectedBody !== null
+  const processor = report.processors.find((item) => item.id === processorId)!
+  const vision = processor.receiving.includes('vision')
+  const hearing = processor.receiving.includes('hearing')
   const noBody = state.connectedBody === null
 
   return (
@@ -188,8 +192,8 @@ export function FirstPersonView({
               state.channels[c] &&
               !noBody &&
               (CHANNEL_DIRECTION[c] === 'sensory'
-                ? state.sensoryToYorick
-                : state.motorEnabled && state.activeProcessor === 'yorick')
+                ? processor.receiving.includes(c as 'vision' | 'hearing' | 'touch')
+                : processor.driving.includes(c as 'speech' | 'movement'))
             return (
               <span
                 key={c}
@@ -228,18 +232,19 @@ export function FirstPersonView({
           <span
             className={cn(
               'rounded border px-2 py-1 text-[0.6rem] font-semibold tracking-[0.14em] uppercase',
-              report.liveMotor.length > 0
+              processor.driving.length > 0
                 ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300'
                 : 'border-amber-400/40 bg-amber-400/10 text-amber-300',
             )}
           >
-            {report.liveMotor.length > 0 ? 'Motor control live' : 'No motor control'}
+            {processor.driving.length > 0 ? 'Motor control live' : 'No motor control'}
           </span>
         </div>
       </div>
 
       <figcaption className="mt-2.5 text-xs leading-relaxed text-slate-500">
-        {vision ? SCENE_CAPTION[scene] : 'The point of view has gone dark. The processor is still running.'}
+        Viewing as {processor.name}.{' '}
+        {vision ? SCENE_CAPTION[scene] : 'No visual signal is reaching this processor.'}
       </figcaption>
     </figure>
   )

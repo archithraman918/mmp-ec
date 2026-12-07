@@ -41,7 +41,7 @@ for (const viewport of [
 
   for (const s of shots) {
     // Mobile only needs a representative sample.
-    if (viewport.tag === 'mobile' && !['01-intro', '05-ch4', '09-lab', '11-concepts'].includes(s.name))
+    if (viewport.tag === 'mobile' && !['01-intro', '02-ch1', '05-ch4', '09-lab', '11-concepts'].includes(s.name))
       continue
     await page.goto(`${BASE}/${s.path}`, { waitUntil: 'networkidle' })
     await page.waitForTimeout(900)
@@ -61,6 +61,35 @@ for (const viewport of [
       )
       if (overflow > 2) errors.push(`[mobile] ${s.path} overflows horizontally by ${overflow}px`)
     }
+
+    await page.goto(`${BASE}/#/story/characters`, { waitUntil: 'networkidle' })
+    if (!(await page.locator('#chapter-picker').isVisible())) {
+      errors.push('[mobile] chapter picker is not visible')
+    }
+
+    await page.goto(`${BASE}/#/lab`, { waitUntil: 'networkidle' })
+    const diagramTop = await page.locator('svg[aria-label^="System diagram"]').first().evaluate(
+      (element) => element.getBoundingClientRect().top,
+    )
+    if (diagramTop > viewport.h * 1.5) {
+      errors.push(`[mobile] laboratory result starts too far down the page (${Math.round(diagramTop)}px)`)
+    }
+
+    await page.getByRole('button', { name: /Before the operation/ }).click()
+    if (!(await page.getByText('One brain in one body').first().isVisible())) {
+      errors.push('[mobile] intact preset does not show the brain-in-body arrangement')
+    }
+
+    await page.getByRole('button', { name: /See without moving/ }).click()
+    await page.getByText('Motor output enabled').click()
+    if (!(await page.getByText(/Challenge complete/).isVisible())) {
+      errors.push('[mobile] first guided challenge did not report success')
+    }
+
+    await page.goto(`${BASE}/#/assessment?stage=quiz`, { waitUntil: 'networkidle' })
+    if ((await page.locator('main h3').count()) !== 1) {
+      errors.push('[mobile] assessment shows more than one question at a time')
+    }
   }
 
   await ctx.close()
@@ -71,6 +100,7 @@ await browser.close()
 if (errors.length) {
   console.log('ISSUES:')
   for (const e of errors) console.log(' -', e)
+  process.exitCode = 1
 } else {
   console.log('No console errors, no page errors, no mobile overflow.')
 }

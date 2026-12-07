@@ -123,26 +123,19 @@ export default function Chapter2() {
     <div className="space-y-8">
       <Prose>
         <p>
-          The Pentagon has lodged an atomic warhead a mile under Tulsa, and it is
-          emitting a novel kind of radiation: catastrophic for certain brain tissues,
-          harmless to everything else, and impossible to shield against. The obvious
-          engineering solution, in a story written to make a philosophical point, is to
-          send the body down the shaft without the brain in it.
+          Dennett must recover a warhead under Tulsa. The radiation would damage his
+          brain but not his body, so the scientists remove the brain before the mission.
         </p>
         <p>
-          The surgeons describe the operation in a way worth taking seriously. Every
-          severed nerve is reconnected by a pair of microminiaturised radio
-          transceivers — one on the brain, one on the nerve stump — so that no
-          information is lost and all the connectivity is preserved. Think of it, they
-          tell him, as a mere stretching of the nerves. If your brain were moved an inch
-          inside your skull nothing about your mind would change; they are simply making
-          the nerves indefinitely elastic.
+          Every cut nerve is replaced by a radio link. The brain still receives the
+          body’s sensory signals and still sends commands to its muscles. Only the
+          distance between brain and body has changed.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
-        title="Perform the extraction"
+        label="Try it"
+        title="Move the brain to the vat"
         aside={
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" onClick={() => setExtracted((v) => !v)}>
@@ -161,20 +154,18 @@ export default function Chapter2() {
 
       <Prose>
         <p>
-          When he comes out of the anaesthetic he asks the traditional post-operative
-          question — “Where am I?” — and the nurse tells him he is in Houston. He notes
-          that this has a good chance of being true <em>one way or another</em>, which
-          is the first joke in the essay that is also the thesis.
+          After the operation, Dennett wakes in Houston and asks, “Where am I?” His body
+          is in one room. His brain is in a vat nearby.
         </p>
         <p>
-          A mirror shows two small antennae poking up through titanium ports cemented
-          into his skull. He asks to go and see his brain.
+          His body has two antennae in its empty skull. He walks down the hall to look
+          at his own brain.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
-        title="Test the link"
+        label="Try it"
+        title="Turn each radio link on and off"
         aside={
           <p className="text-xs leading-relaxed text-slate-500">
             Cutting a channel here is the same operation the Tulsa accident will perform
@@ -210,10 +201,8 @@ export default function Chapter2() {
 
       <Callout kind="note" title="What the extraction isolates">
         <p>
-          Exactly one variable has changed: the physical distance between the brain and
-          the body. Nothing has been added, nothing removed, no memory altered. If your
-          sense of where Dennett is has moved, the only thing that could have moved it
-          is distance.
+          Only one thing has changed: the distance between brain and body. Dennett’s
+          memories and abilities remain the same.
         </p>
       </Callout>
 
@@ -230,35 +219,25 @@ export default function Chapter2() {
         reveal={
           <>
             <p>
-              Dennett tries the first answer and finds he cannot believe it. Standing on
-              a folding chair in front of the glass, he attempts to think “Here I am,
-              suspended in a bubbling fluid, being stared at by my own eyes” — and the
-              thought will not take. He is a committed physicalist who believes his
-              thoughts are tokened somewhere inside that lump of tissue, and he still
-              cannot make “here” land in the tank.
+              Dennett tries to think, “Here I am in the vat.” He cannot make the thought
+              feel true. His point of view still seems to be with the body looking
+              through the glass.
             </p>
             <p>
-              Later, on the helicopter to Tulsa, he settles on the third answer: he is
-              in two places at once, like a man standing with one foot in Connecticut
-              and the other in Rhode Island. A scattered individual. Then he notices
-              something uncomfortable — the more obviously true that answer became, the
-              less important the question seemed.
+              Later he considers saying that he is in both places. The essay does not
+              settle on one final answer.
             </p>
           </>
         }
         significance={
           <>
             <p>
-              Notice what has quietly come apart. Where the physical processing happens,
-              where the point of view is centred, and where the person is have just
-              become three different questions with three different answers. Before the
-              operation they all picked out the same place, which is why nobody normally
-              notices they are distinct.
+              Three questions can now come apart: Where does processing happen? Where
+              is the point of view? Where is the person?
             </p>
             <p>
-              Dennett is a physicalist throughout. The problem is not that something
-              non-physical has escaped the brain; it is that “where is the person?” turns
-              out not to be answered by locating any particular physical object.
+              Locating the brain does not automatically settle the location of the
+              person.
             </p>
           </>
         }

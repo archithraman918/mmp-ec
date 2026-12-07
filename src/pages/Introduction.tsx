@@ -1,48 +1,48 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { BrainVatGlyph, DennettGlyph } from '../components/viz/glyphs'
-import { Callout, Panel, Pill } from '../components/ui/primitives'
+import { Callout, Panel, TaskGuide } from '../components/ui/primitives'
 import { CHAPTERS } from '../data/chapters'
 import { useMotionEnabled, useProgress } from '../state/progress'
 
 const SECTION_CARDS = [
   {
     to: '/story',
-    eyebrow: 'Seven chapters',
-    title: 'Story Mode',
-    body: 'Walk the thought experiment in order. Each chapter changes exactly one thing and asks you to commit to a prediction before you see what happens.',
+    eyebrow: 'Step 2 · about 15 minutes',
+    title: 'Learn the story',
+    body: 'Follow the story in seven short chapters. Choose an answer, try the setup, and see whether you change your mind.',
     accent: '#22d3ee',
     minutes: '10–15 min',
   },
   {
     to: '/lab',
-    eyebrow: 'Sandbox',
-    title: 'Identity Laboratory',
-    body: 'Free control of the whole apparatus. Cut individual nerves, reroute sensory input, hide the master switch, desynchronise the processors, add a second body.',
+    eyebrow: 'Step 3 · about 10 minutes',
+    title: 'Try the lab',
+    body: 'Complete three guided challenges. Then change the body, senses, movement, and processors yourself.',
     accent: '#a78bfa',
     minutes: 'Open-ended',
   },
   {
     to: '/theories',
-    eyebrow: 'Four criteria',
-    title: 'Theory Explorer',
-    body: 'Run bodily, brain and psychological continuity — and functionalism — against the same five scenarios and watch where each one breaks.',
+    eyebrow: 'Optional review',
+    title: 'Compare ideas',
+    body: 'See how three views of personal identity respond to the same parts of the story. Learn how functionalism asks a different question.',
     accent: '#fbbf24',
     minutes: '5 min',
   },
   {
     to: '/concepts',
-    eyebrow: 'Review',
-    title: 'Concept Map',
-    body: 'Eighteen linked concepts with definitions, examples, the common misconception, and a jump straight to the experiment that demonstrates each one.',
+    eyebrow: 'Optional review',
+    title: 'Review key concepts',
+    body: 'Read plain definitions and examples for the most important ideas in the story.',
     accent: '#34d399',
     minutes: 'Reference',
   },
   {
     to: '/assessment',
-    eyebrow: 'Check yourself',
-    title: 'Knowledge Assessment',
-    body: 'A short pre-test, fifteen questions with explanations for every option, three ungraded reflections, and a matched post-test.',
+    eyebrow: 'Steps 1 and 4 · about 15 minutes',
+    title: 'Check your learning',
+    body: 'Start with six quick questions. Return after the story and lab to answer questions with helpful explanations.',
     accent: '#f472b6',
     minutes: '10 min',
   },
@@ -79,7 +79,7 @@ export default function Introduction() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-24 lg:pb-28">
           <motion.div {...fade(0)}>
             <p className="mb-5 text-[0.7rem] font-semibold tracking-[0.42em] text-cyan-300/70 uppercase">
-              Interactive Philosophy Lab
+              A guided philosophy activity
             </p>
             <h1 className="font-[family-name:--font-display] text-5xl leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
               Where
@@ -87,36 +87,35 @@ export default function Introduction() {
               Am I?
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              An interactive exploration of consciousness, identity, and the mind.
+              A story about a brain, two bodies, and one difficult question: where is the person?
             </p>
             <p className="mt-4 max-w-xl text-[0.97rem] leading-relaxed text-slate-400">
-              In 1978 Daniel Dennett published a short story in which his brain is
-              removed, kept alive in a vat in Houston, and connected to his body by
-              radio. This is that experiment, built so you can run it yourself — cut the
-              connections, swap the body, duplicate the brain, and watch your intuitions
-              about where you are come apart one at a time.
+              Daniel Dennett imagines that his brain is removed and connected to his
+              body by radio. Later, the story adds a new body and a computer copy of the
+              brain. You will control this setup and decide what it tells us about a
+              person’s identity.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                to={started ? `/story/${nextChapter.id}` : '/story'}
+                to={started ? `/story/${nextChapter.id}` : '/assessment?stage=pre'}
                 className="group relative inline-flex items-center gap-3 overflow-hidden rounded-xl border border-cyan-400/50 bg-cyan-400/15 px-7 py-3.5 text-[0.95rem] font-medium text-cyan-50 transition-colors hover:bg-cyan-400/25"
               >
-                {started ? `Resume at Chapter ${nextChapter.number}` : 'Begin experiment'}
+                {started ? `Continue with Chapter ${nextChapter.number}` : 'Start with 6 quick questions'}
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
                   →
                 </span>
               </Link>
               <Link
-                to="/lab"
+                to="/story"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-400/25 px-6 py-3.5 text-[0.95rem] text-slate-300 transition-colors hover:border-slate-300/40 hover:text-slate-100"
               >
-                Skip to the laboratory
+                Go straight to the story
               </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500">
-              <span>10–15 minutes end to end</span>
+              <span>30–45 minutes</span>
               <span aria-hidden>·</span>
               <span>Runs entirely in your browser</span>
               <span aria-hidden>·</span>
@@ -160,40 +159,39 @@ export default function Introduction() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+        <TaskGuide
+          title="Your recommended path"
+          steps={[
+            'Answer 6 quick questions. This is only a starting point.',
+            'Work through the 7 short story chapters.',
+            'Complete the 3 guided lab challenges.',
+            'Return to the assessment and check what you learned.',
+          ]}
+        />
+      </section>
+
       {/* ---------------- What this is ---------------- */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <Panel className="p-6 sm:p-8">
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="mb-4 font-[family-name:--font-display] text-2xl">
-                What you are going to do
+                What will you do?
               </h2>
               <div className="space-y-3.5 text-[0.95rem] leading-relaxed text-slate-300">
                 <p>
-                  Dennett’s essay is a controlled experiment disguised as a spy story.
-                  Each stage holds everything fixed except one variable — first your
-                  location, then your connection to a body, then which body, then what
-                  your brain is made of, then whether there is one of you or two — and
-                  asks what your intuitions do in response.
+                  Each chapter changes one part of the setup. First the brain moves.
+                  Then connections fail. Later, a new body and a computer copy are
+                  added.
                 </p>
                 <p>
-                  Reading about that is much harder than running it. So in each chapter
-                  you will be asked to commit to a prediction first, then manipulate the
-                  system yourself, then see what happens, then decide whether you want to
-                  change your answer. The point is not to arrive at the correct theory of
-                  personal identity. It is to find out which parts of your own view you
-                  can actually defend.
+                  You will choose an answer before each change, try the setup, read what
+                  happened, and answer again. Some questions have a factually correct
+                  answer about the story. Questions about personal identity stay open.
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                <Pill color="#22d3ee">Consciousness</Pill>
-                <Pill color="#a78bfa">Personal identity</Pill>
-                <Pill color="#fbbf24">Functionalism</Pill>
-                <Pill color="#34d399">Multiple realizability</Pill>
-                <Pill color="#f472b6">Agency</Pill>
-                <Pill color="#60a5fa">Mind–body problem</Pill>
-              </div>
             </div>
 
             <div className="space-y-4">
@@ -210,10 +208,9 @@ export default function Introduction() {
               </Callout>
               <Callout kind="warning" title="One thing to keep straight">
                 <p>
-                  The essay ends with <em>two minds in one body</em>, not two bodies. The
-                  second-body scenario is something Dennett worries about and takes
-                  precautions against; it never happens. Anywhere this tool explores it,
-                  it is labelled as hypothetical.
+                  The story ends with two processors linked to one body. The second-body
+                  setup does not happen in the story. The lab labels it
+                  “hypothetical” whenever it appears.
                 </p>
               </Callout>
             </div>
@@ -224,7 +221,7 @@ export default function Introduction() {
       {/* ---------------- Sections ---------------- */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <h2 className="mb-6 font-[family-name:--font-display] text-2xl">
-          Six ways in
+          Choose a section
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SECTION_CARDS.map((card, i) => (

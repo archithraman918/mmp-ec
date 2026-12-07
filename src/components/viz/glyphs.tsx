@@ -371,6 +371,7 @@ export function BodyGlyph({
   responsive,
   animated,
   antennae,
+  brainPresent = false,
   label,
   sublabel,
 }: {
@@ -381,6 +382,7 @@ export function BodyGlyph({
   responsive: boolean
   animated: boolean
   antennae: boolean
+  brainPresent?: boolean
   label: string
   sublabel?: string
 }) {
@@ -406,17 +408,27 @@ export function BodyGlyph({
       >
         {/* Head */}
         <circle cx="0" cy="-78" r="23" />
-        {/* Empty cranium: the brain is somewhere else */}
-        <circle
-          cx="0"
-          cy="-80"
-          r="11"
-          fill="none"
-          stroke={tint}
-          strokeOpacity="0.55"
-          strokeWidth="1.6"
-          strokeDasharray="3 4"
-        />
+        {brainPresent ? (
+          <path
+            d="M-9 -81 C-9 -88 -3 -92 2 -89 C8 -91 12 -85 9 -78 C7 -72 -5 -72 -9 -78 Z"
+            fill="#22d3ee"
+            fillOpacity="0.55"
+            stroke="#67e8f9"
+            strokeWidth="1.2"
+          />
+        ) : (
+          /* Empty cranium: the brain is somewhere else */
+          <circle
+            cx="0"
+            cy="-80"
+            r="11"
+            fill="none"
+            stroke={tint}
+            strokeOpacity="0.55"
+            strokeWidth="1.6"
+            strokeDasharray="3 4"
+          />
+        )}
         {/* Torso */}
         <path d="M-26 -50 C -26 -56 -17 -60 0 -60 C 17 -60 26 -56 26 -50 L 22 12 C 22 18 13 22 0 22 C -13 22 -22 18 -22 12 Z">
           {alive && animated && (

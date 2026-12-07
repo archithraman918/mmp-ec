@@ -55,8 +55,11 @@ export function PredictionBlock({
       aria-labelledby={`${id}-heading`}
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
+        <span className="grid h-7 w-7 place-items-center rounded-full border border-cyan-400/40 bg-cyan-400/10 text-xs font-semibold text-cyan-200">
+          1
+        </span>
         <Pill color={kind === 'factual' ? '#38bdf8' : '#c4b5fd'}>
-          {kind === 'factual' ? 'About the text' : 'Open question'}
+          {kind === 'factual' ? 'Choose an answer' : 'Choose your view'}
         </Pill>
         {kind === 'philosophical' && (
           <span className="text-xs text-slate-500">No answer here is marked wrong.</span>
@@ -85,10 +88,10 @@ export function PredictionBlock({
             disabled={!draft}
             onClick={() => draft && record('predictions', id, draft)}
           >
-            Lock in my prediction
+            Save my answer
           </Button>
           <span className="text-xs text-slate-500">
-            Commit before you look. The point is to catch your own intuition in the act.
+            Pick the answer that seems best to you now.
           </span>
         </div>
       )}
@@ -105,7 +108,7 @@ export function PredictionBlock({
               {kind === 'factual' && correctId && (
                 <Callout
                   kind={prediction === correctId ? 'note' : 'warning'}
-                  title={prediction === correctId ? 'That matches the essay' : 'The essay says otherwise'}
+                  title={prediction === correctId ? 'Correct' : 'Not quite'}
                 >
                   <p>{feedback?.[prediction] ?? ''}</p>
                   {prediction !== correctId && feedback?.[correctId] && (
@@ -116,7 +119,7 @@ export function PredictionBlock({
 
               <div>
                 <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-cyan-300/70">
-                  What the system does
+                  2 · What happened
                 </p>
                 <div className="space-y-2 text-sm leading-relaxed text-slate-300">
                   {reveal}
@@ -125,7 +128,7 @@ export function PredictionBlock({
 
               <div>
                 <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-violet-300/70">
-                  Why it matters
+                  3 · Why it matters
                 </p>
                 <div className="space-y-2 text-sm leading-relaxed text-slate-300">
                   {significance}
@@ -133,6 +136,9 @@ export function PredictionBlock({
               </div>
 
               <div className="rounded-xl border border-slate-400/15 bg-slate-100/[0.02] p-4">
+                <p className="mb-1 text-[0.68rem] font-semibold tracking-[0.16em] text-violet-300/80 uppercase">
+                  4 · Think again
+                </p>
                 <p className="mb-3 text-sm text-slate-300">{revisitPrompt}</p>
                 {revisiting || revision ? (
                   <>
@@ -145,13 +151,13 @@ export function PredictionBlock({
                     {revision && (
                       <p className="mt-3 text-xs text-slate-400">
                         {revision === prediction
-                          ? 'You held your position. Make sure you can say what would have changed your mind.'
-                          : 'You changed your answer. Make sure you can say exactly which part of the experiment moved you.'}
+                          ? 'You kept your answer.'
+                          : 'You changed your answer after seeing the result.'}
                       </p>
                     )}
                   </>
                 ) : (
-                  <Button onClick={() => setRevisiting(true)}>Revisit my answer</Button>
+                  <Button onClick={() => setRevisiting(true)}>Answer again</Button>
                 )}
               </div>
             </div>

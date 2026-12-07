@@ -220,6 +220,34 @@ export function SectionHeading({
 
 /* ------------------------------------------------------------------ */
 
+export function TaskGuide({
+  title = 'What to do',
+  steps,
+  className,
+}: {
+  title?: string
+  steps: string[]
+  className?: string
+}) {
+  return (
+    <aside className={cn('rounded-2xl border border-cyan-400/25 bg-cyan-400/[0.05] p-5', className)}>
+      <h2 className="text-sm font-semibold text-cyan-100">{title}</h2>
+      <ol className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-cyan-400/40 bg-cyan-400/10 text-xs font-semibold text-cyan-200">
+              {index + 1}
+            </span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+
 export function ChoiceGroup({
   name,
   options,
@@ -236,26 +264,31 @@ export function ChoiceGroup({
   renderNote?: (id: string) => ReactNode
 }) {
   return (
-    <div role="radiogroup" aria-label={name} className="space-y-2">
+    <fieldset className="space-y-2">
+      <legend className="sr-only">{name}</legend>
       {options.map((opt) => {
         const selected = value === opt.id
         return (
           <div key={opt.id}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              disabled={disabled}
-              onClick={() => onChange(opt.id)}
+            <label
               className={cn(
                 'flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left',
                 'text-sm leading-relaxed transition-colors duration-200',
-                'disabled:cursor-not-allowed',
+                disabled ? 'cursor-not-allowed opacity-75' : 'cursor-pointer',
                 selected
                   ? 'border-cyan-400/50 bg-cyan-400/10 text-slate-100'
                   : 'border-slate-400/15 bg-slate-100/[0.02] text-slate-300 hover:border-slate-300/30 hover:bg-slate-100/[0.05]',
               )}
             >
+              <input
+                type="radio"
+                name={name}
+                value={opt.id}
+                checked={selected}
+                disabled={disabled}
+                onChange={() => onChange(opt.id)}
+                className="sr-only"
+              />
               <span
                 aria-hidden
                 className={cn(
@@ -266,11 +299,11 @@ export function ChoiceGroup({
                 {selected && <span className="h-2 w-2 rounded-full bg-cyan-300" />}
               </span>
               <span>{opt.label}</span>
-            </button>
+            </label>
             {renderNote?.(opt.id)}
           </div>
         )
       })}
-    </div>
+    </fieldset>
   )
 }

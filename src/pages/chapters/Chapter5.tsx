@@ -83,18 +83,13 @@ export default function Chapter5() {
     <div className="space-y-8">
       <Prose>
         <p>
-          The project director’s voice arrives through a microphone that is now
-          Dennett’s prosthetic ear. He confirms the diagnosis, promises that steps are
-          being taken to re-embody him, declines to elaborate, and plays a few more
-          records. Dennett drifts off.
-        </p>
-        <p>
-          The sleep lasts, he later learns, the better part of a year.
+          The team promises to connect Dennett to a new body. He sleeps for almost a
+          year while Yorick remains in the vat.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
+        label="Try it"
         title="Wake up"
         aside={
           <div className="flex flex-wrap items-center gap-3">
@@ -123,14 +118,11 @@ export default function Chapter5() {
                   The mirror
                 </p>
                 <p className="text-sm leading-relaxed text-slate-300">
-                  He wakes fully restored to his senses, looks in the mirror, and is
-                  startled by an unfamiliar face. The project director confirms it is a
-                  new body and volunteers nothing about where it came from. Dennett
-                  decides — wisely, he says in retrospect — not to pry.
+                  He wakes with working senses and sees an unfamiliar face. The project
+                  director confirms that this is a new body.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  The view in the mirror still shows antennae, so he is not surprised to
-                  learn that Yorick never left the life-support lab.
+                  The antennae show that Yorick is still in the vat.
                 </p>
               </motion.div>
             ) : (
@@ -139,8 +131,7 @@ export default function Chapter5() {
                   The disembodied year
                 </p>
                 <p className="text-sm leading-relaxed text-slate-400">
-                  No body, no point of view, no capacity to act. Whatever is happening
-                  in that vat, it is not a life anyone is leading.
+                  No connected body, no outside sensory input, and no way to act.
                 </p>
               </div>
             )}
@@ -172,29 +163,19 @@ export default function Chapter5() {
 
       <Prose>
         <p>
-          Dennett’s own verdict is unhesitating. The acquisition of a new body, he
-          writes, leaves one’s person intact; after a period of adjustment to a new
-          voice and new muscular strengths and weaknesses, the personality is by and
-          large preserved too. He points out that more dramatic changes in personality
-          are routinely observed in people who have had extensive plastic surgery, to
-          say nothing of sex change operations, and that nobody contests the survival of
-          the person in those cases.
+          Dennett believes he survived the change. His memories, plans, and character
+          continue, even though his face, voice, and physical abilities are different.
         </p>
         <p>
-          Within a short time the novelty is gone so completely that he cannot recover
-          it to consciousness or even to memory. The view in the mirror becomes utterly
-          familiar. He names the new body <em>Fortinbras</em>, after the outsider who
-          inherits the kingdom.
+          The new body soon feels familiar. He names it <em>Fortinbras</em>.
         </p>
       </Prose>
 
       <Callout kind="note" title="What this chapter is for">
         <p>
-          Chapter two separated brain from body in space. This chapter destroys the body
-          outright and substitutes another, and the person walks away unharmed. If any
-          single episode in the essay refutes a bodily criterion of personal identity,
-          it is this one — and note that it does so without any appeal to exotic
-          technology beyond what has already been granted.
+          This case puts strong pressure on the view that personal identity requires the
+          same body. Dennett and the story treat him as surviving, but the case does not
+          force every theory to agree.
         </p>
       </Callout>
 
@@ -211,30 +192,25 @@ export default function Chapter5() {
         reveal={
           <>
             <p>
-              Three of the four criteria you will meet in the Theory Explorer say the
-              person survived: brain continuity, psychological continuity and
-              functionalism all deliver that verdict without strain. Only bodily
-              continuity says otherwise, and it has to say that Dennett died under
-              Tulsa and that someone new is giving the lecture.
+              Brain continuity and psychological continuity support survival here.
+              Bodily continuity does not. Functionalism can describe the same mental
+              organization, but it is not by itself a test of personal identity.
             </p>
             <p>
-              That is close to a consensus, and it is the most settled moment in the
-              whole essay. Enjoy it — it does not last past the next chapter.
+              This is one of the least puzzling cases in the story, but it still depends
+              on which feature you think matters.
             </p>
           </>
         }
         significance={
           <>
             <p>
-              Watch what the agreement costs. To get this case right, a criterion has to
-              let identity ride on something other than the organism — and whatever it
-              rides on instead is the thing that can be copied. Psychological continuity
-              and functional organisation are both duplicable in a way that a particular
-              living body is not.
+              If identity can continue through a body change, then the body cannot be
+              the only thing that matters.
             </p>
             <p>
-              The move that rescues Dennett from Tulsa is the same move that makes
-              Hubert possible.
+              The next chapter asks what happens when the relevant mental organization
+              is copied.
             </p>
           </>
         }

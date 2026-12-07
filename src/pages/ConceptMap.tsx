@@ -17,6 +17,14 @@ import { cn } from '../lib/cn'
 
 const NODE_H = 34
 const charWidth = 6.9
+const CORE_CONCEPTS = new Set([
+  'personal-identity',
+  'numerical-vs-qualitative',
+  'bodily-continuity',
+  'brain-continuity',
+  'psychological-continuity',
+  'functionalism',
+])
 
 function nodeWidth(label: string) {
   return Math.max(96, label.length * charWidth + 26)
@@ -244,17 +252,24 @@ export default function ConceptMap() {
   const [selected, setSelected] = useState(
     focus && CONCEPTS_BY_ID[focus] ? focus : 'personal-identity',
   )
+  const [hasChosen, setHasChosen] = useState(Boolean(focus))
+  const [showAll, setShowAll] = useState(false)
+  const [search, setSearch] = useState('')
 
   useEffect(() => {
-    if (focus && CONCEPTS_BY_ID[focus]) setSelected(focus)
+    if (focus && CONCEPTS_BY_ID[focus]) {
+      setSelected(focus)
+      setHasChosen(true)
+    }
   }, [focus])
 
   useEffect(() => {
-    viewConcept(selected)
-  }, [selected, viewConcept])
+    if (hasChosen) viewConcept(selected)
+  }, [hasChosen, selected, viewConcept])
 
   const select = (id: string) => {
     setSelected(id)
+    setHasChosen(true)
     if (params.has('focus')) {
       params.delete('focus')
       setParams(params, { replace: true })
@@ -262,14 +277,18 @@ export default function ConceptMap() {
   }
 
   const concept = CONCEPTS_BY_ID[selected]
-  const byGroup = (g: ConceptGroup) => CONCEPTS.filter((c) => c.group === g)
+  const visibleConcepts = CONCEPTS.filter((concept) => {
+    const matches = concept.label.toLowerCase().includes(search.trim().toLowerCase())
+    return matches && (showAll || search.trim() !== '' || CORE_CONCEPTS.has(concept.id))
+  })
+  const byGroup = (g: ConceptGroup) => visibleConcepts.filter((c) => c.group === g)
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
       <SectionHeading
-        eyebrow="Exam review"
-        title="Concept Map"
-        lede="Eighteen concepts in two connected clusters. One cluster asks what a mind is and where experience happens; the other asks what makes a person at one time the same person at another. Dennett’s essay is interesting largely because it refuses to let you treat those as one question."
+        eyebrow="Review"
+        title="Key Concepts"
+        lede="Start with six core ideas. Select one to read a plain definition, an example, and a common mistake."
       />
 
       {wide && (
@@ -284,14 +303,27 @@ export default function ConceptMap() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-        <div className="min-w-0 space-y-4">
+        <div className="order-2 min-w-0 space-y-4 lg:order-1">
           {/* Always present: the keyboard-accessible list */}
           <Panel className="p-5">
             <p className="mb-4 text-[0.64rem] font-semibold tracking-[0.18em] text-slate-500 uppercase">
-              {wide ? 'All concepts' : 'Browse concepts'}
+              {showAll || search ? 'Browse concepts' : 'Six core concepts'}
             </p>
+            <label htmlFor="concept-search" className="sr-only">
+              Search concepts
+            </label>
+            <input
+              id="concept-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search concepts"
+              className="mb-4 w-full rounded-xl border border-slate-400/20 bg-slate-950/40 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500"
+            />
             <div className="space-y-5">
-              {(['mind', 'identity', 'method'] as ConceptGroup[]).map((g) => (
+              {(['mind', 'identity', 'method'] as ConceptGroup[])
+                .filter((g) => byGroup(g).length > 0)
+                .map((g) => (
                 <div key={g}>
                   <p
                     className="mb-1 text-xs font-semibold"
@@ -329,8 +361,15 @@ export default function ConceptMap() {
                     })}
                   </div>
                 </div>
-              ))}
+                ))}
             </div>
+            <button
+              type="button"
+              onClick={() => setShowAll((value) => !value)}
+              className="mt-4 rounded-lg border border-slate-400/25 px-3 py-2 text-xs text-slate-300 hover:border-slate-300/40"
+            >
+              {showAll ? 'Show only 6 core concepts' : 'Show all 18 concepts'}
+            </button>
             <p className="mt-5 text-xs text-slate-500">
               {progress.conceptsViewed.length} of {CONCEPTS.length} opened.
             </p>
@@ -342,7 +381,7 @@ export default function ConceptMap() {
           initial={animated ? { opacity: 0, y: 10 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="min-w-0 lg:sticky lg:top-20 lg:self-start"
+          className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-20 lg:self-start"
         >
           <Panel className="p-5 sm:p-6">
             <ConceptDetail c={concept} />

@@ -22,19 +22,37 @@ type Action =
   | { type: 'toggleChannel'; channel: Channel }
   | { type: 'reset' }
 
+function normalize(state: SimulationState): SimulationState {
+  const hubertAvailable = state.hubertRevealed && state.hubertRunning
+  const activeProcessor = hubertAvailable ? state.activeProcessor : 'yorick'
+  return {
+    ...state,
+    activeProcessor,
+    sensoryToHubert: hubertAvailable && state.sensoryToHubert,
+    secondBodyConnected: hubertAvailable && state.secondBodyConnected,
+    secondBodyProcessor:
+      hubertAvailable && state.secondBodyConnected
+        ? activeProcessor === 'yorick'
+          ? 'hubert'
+          : 'yorick'
+        : null,
+  }
+}
+
 function reducer(state: SimulationState, action: Action): SimulationState {
   switch (action.type) {
     case 'patch':
-      return { ...state, ...action.patch }
+      return normalize({ ...state, ...action.patch })
     case 'preset': {
       const preset = PRESETS.find((p) => p.id === action.id)
-      return preset ? { ...preset.state } : state
+      return preset ? normalize({ ...preset.state }) : state
     }
     case 'flip':
-      return {
+      if (state.secondBodyConnected) return state
+      return normalize({
         ...state,
         activeProcessor: state.activeProcessor === 'yorick' ? 'hubert' : 'yorick',
-      }
+      })
     case 'toggleChannel':
       return {
         ...state,

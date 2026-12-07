@@ -42,10 +42,10 @@ Seven sections, reachable from the top navigation.
 | --- | --- |
 | **Introduction** | Frames the question and the cast, and explains how to read the rest. |
 | **Story Mode** | Seven chapters following the essay. Each one asks for a prediction, lets the student change the apparatus, then reveals what happens and invites a revision. |
-| **Identity Laboratory** | The full simulator, with no narrative constraints. Every switch, pathway and processor is under the student's control. |
-| **Theory Explorer** | Four theories of personal identity run against five scenarios from the essay, with each verdict and each failure spelled out. |
-| **Concept Map** | Eighteen concepts in two clusters, each with a definition, an example, where it appears in the reading, and the misconception it usually attracts. |
-| **Knowledge Assessment** | A short pre-test, fifteen questions with explained feedback, three ungraded reflections, a matched post-test, and a summary of what to review. |
+| **Identity Laboratory** | Three guided challenges followed by plain-language controls for every pathway, processor and body. |
+| **Theory Explorer** | A predict-and-reveal activity comparing three identity criteria and functionalism across five scenarios. |
+| **Concept Map** | Six core concepts first, with search and access to all eighteen definitions and examples. |
+| **Knowledge Assessment** | One question at a time: a short baseline, fifteen explained questions, reflections, a matched post-test and a review summary. |
 | **Instructor Guide** | Learning objectives, a classroom demonstration, discussion questions, the common misconceptions, and the answer key. |
 
 ### Story Mode chapters
@@ -222,7 +222,7 @@ The Instructor Guide inside the application has the full version. In short:
   extract the brain, cut the links under Tulsa, re-embody in Fortinbras, reveal
   Hubert, then conceal the switch and ask the room who is in control. The final
   step is the argument.
-- **Independent use** takes roughly 45 to 60 minutes end to end, and students
+- **Independent use** takes roughly 30 to 45 minutes end to end, and students
   can stop and resume because progress is saved locally.
 - **The pre-test and post-test are matched question for question**, so the
   summary screen shows a student exactly which concepts moved.

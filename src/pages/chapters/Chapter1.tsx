@@ -59,39 +59,29 @@ export default function Chapter1() {
     <div className="space-y-8">
       <Prose>
         <p>
-          Dennett’s essay opens with a Pentagon recruitment pitch and ends with somebody
-          else finishing his sentence. Between those two points he takes the apparatus
-          of a person apart piece by piece, and the first thing he does — the move the
-          whole argument rests on — is give each piece a name.
+          The story gives a different name to each part of the system. This helps us
+          talk about the brain, the bodies, and the computer without assuming that any
+          one of them must be Dennett.
         </p>
         <p>
-          This matters more than it looks. Once the brain is called <em>Yorick</em> and
-          the body is called <em>Hamlet</em>, you can ask out loud which one is Dennett,
-          and discover that you do not know. The names are borrowed from{' '}
-          <em>Hamlet</em>: Yorick is the skull in the graveyard, Fortinbras is the
-          outsider who inherits the kingdom, and Rosencrantz and Guildenstern are the
-          two interchangeable spares. Hubert is the only name that comes from outside
-          the play, which quietly marks it as the one thing in the system that was not
-          part of the original cast.
+          Select each character below. Focus on what it is and why it matters. You do
+          not need to memorize where the names came from.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
-        title="The cast"
+        label="Try it"
+        title="Meet the five characters"
         aside={
           <p className="text-xs leading-relaxed text-slate-500">
-            Four of these are objects you could put in a crate and ship. The fifth is
-            not. Keeping that distinction visible is the single most useful habit for
-            reading this essay.
+            Select every character once. “Dennett” is the person whose identity is in
+            question, not the name of a machine part.
           </p>
         }
       >
         <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
           <div
-            role="tablist"
             aria-label="Characters"
-            aria-orientation="vertical"
             className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible"
           >
             {CHARACTERS.map((c) => {
@@ -99,8 +89,7 @@ export default function Chapter1() {
               return (
                 <button
                   key={c.id}
-                  role="tab"
-                  aria-selected={isOn}
+                  aria-pressed={isOn}
                   onClick={() => setSelected(c.id)}
                   className={cn(
                     'flex shrink-0 items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors lg:w-full',
@@ -214,19 +203,18 @@ export default function Chapter1() {
         </div>
       </Stage>
 
-      <Callout kind="warning" title="The distinction to hold onto">
+      <Callout kind="warning" title="Keep this distinction in mind">
         <p>
-          Yorick, Hamlet, Fortinbras and Hubert are all <em>things</em>. Dennett is a{' '}
-          <em>person</em>. A great deal of confusion about this essay comes from quietly
-          assuming that the person just is one of the things, and then being surprised
-          when the essay refuses to say which.
+          Yorick, Hamlet, Fortinbras, and Hubert name parts of the setup. “Dennett”
+          names the person we are trying to understand. The story does not begin by
+          deciding which part, if any, is the person.
         </p>
       </Callout>
 
       <PredictionBlock
         id="ch1-which-is-dennett"
         kind="philosophical"
-        question="Before anything has been taken apart: if you had to point at one of these and say “that is Dennett”, which would you pick?"
+        question="Before the operation, what do you think makes Dennett the same person?"
         options={[
           { id: 'yorick', label: 'Yorick — the brain. That is where the thinking happens.' },
           { id: 'hamlet', label: 'Hamlet — the body. That is the human being people meet.' },
@@ -236,23 +224,16 @@ export default function Chapter1() {
         reveal={
           <>
             <p>
-              Hold your answer. Over the next six chapters the essay will separate the
-              brain from the body, destroy the body, supply a new one, duplicate the
-              brain, and finally run two copies at once. Each step is designed to make
-              one of these answers harder to keep.
-            </p>
-            <p>
-              The “brain and body together” answer is the one that disappears earliest:
-              by the end of the next chapter they are in different states.
+              Keep your answer in mind. The next chapters separate the brain and body,
+              replace the body, and copy the brain’s processing. You can then see
+              whether your answer still works.
             </p>
           </>
         }
         significance={
           <p>
-            A criterion of personal identity has to survive the cases, not just the easy
-            case. Writing your answer down now means you will be able to tell, later,
-            whether you changed your mind because of an argument or because of the
-            order in which things were presented to you.
+            Your first answer gives you a clear starting point. There is no single
+            answer marked correct here.
           </p>
         }
       />

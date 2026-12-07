@@ -146,16 +146,12 @@ export default function Chapter6() {
     <div className="space-y-8">
       <Prose>
         <p>
-          Dennett decides that good old Yorick deserves a visit. He and his new body
-          stride into the familiar lab to another round of applause from the
-          technicians, who are of course congratulating themselves rather than him. He
-          stands in front of the vat and, on a whim, flicks off the output transmitter
-          switch exactly as he did on the first day.
+          Dennett visits Yorick in the lab and turns off its output connection.
         </p>
-        <p>Nothing happens. No fainting spell, no nausea, no noticeable change at all.</p>
+        <p>Nothing noticeable happens. Another processor is already controlling the body.</p>
       </Prose>
 
-      <Stage label="Chronology" title="Hubert existed long before you heard about it">
+      <Stage label="Story order" title="When was Hubert built?">
         <ol className="relative space-y-4 border-l border-slate-400/20 pl-6">
           {TIMELINE.map((t) => (
             <li key={t.id} className="relative">
@@ -174,38 +170,30 @@ export default function Chapter6() {
           ))}
         </ol>
         <p className="mt-5 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4 text-sm leading-relaxed text-slate-300">
-          The reveal is late in the narrative and early in the chronology. Hubert was
-          constructed before they ever operated, and run alongside Yorick on identical
-          input before they dared send Dennett to Oklahoma. Getting this backwards is
-          the single most common error in summaries of this essay.
+          Important: Hubert appears late in the story, but it was built before the first
+          operation.
         </p>
       </Stage>
 
       <Prose>
         <p>
-          What they built is a computer program duplicating both the complete
-          information-processing structure and the computational speed of his brain.
-          Hamlet’s incoming signals were fed to Yorick’s transceivers and to the
-          computer’s inputs simultaneously; Yorick’s outputs were beamed back to the
-          body and also recorded and checked against Hubert’s. Over days and weeks the
-          outputs were identical and synchronous.
+          The story asks us to imagine a computer that duplicates the brain’s processing
+          structure and speed. Yorick and Hubert receive the same input and produce
+          matching output.
         </p>
         <p>
-          Dennett is careful about what this shows, and you should be too: it{' '}
-          <em>did not prove</em> that they had succeeded in copying the brain’s
-          functional structure. The empirical support was greatly encouraging. That is
-          all.
+          Matching output is evidence of similar processing. It does not prove that the
+          systems are conscious, numerically identical, or the same person.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
+        label="Try it"
         title="The master switch"
         aside={
           <p className="text-xs leading-relaxed text-slate-500">
-            In the essay the switch has two positions, B for Brain and H for Hubert.
-            Dennett flips it back and forth and finds that, apart from the transitional
-            click, he can detect no trace of a difference.
+            Start the sentence. Flip the switch while it is being spoken. Listen for
+            anything except the click.
           </p>
         }
       >
@@ -256,15 +244,13 @@ export default function Chapter6() {
       <motion.div initial={false} animate={{ opacity: 1 }}>
         <Callout kind="warning" title="The mistake to avoid here">
           <p>
-            Functionalism is a theory about what makes a state a mental state — namely
-            the causal role it plays. It is <em>not</em> a criterion of personal
-            identity. Granting that Hubert has all the same mental state types as Yorick
-            leaves the question “is Hubert Dennett?” completely untouched.
+            Functionalism asks what makes something a mental state: the role it plays in
+            the system. It does <em>not</em> tell us which later person is the same
+            person as an earlier one.
           </p>
           <p>
-            Nor does matching output establish that either system is conscious. The
-            parallel run is evidence about behaviour and internal organisation. Dennett
-            draws no conclusion about experience from it, and neither should you.
+            Matching output also does not prove consciousness. Hubert is a fictional
+            brain-level duplicate, not an ordinary present-day language model.
           </p>
         </Callout>
       </motion.div>
@@ -291,25 +277,19 @@ export default function Chapter6() {
         }}
         reveal={
           <p>
-            Use the switch above with “conceal which processor is selected” turned on.
-            Then try to work out, from the system’s behaviour alone, which processor is
-            driving the body. You cannot, and neither can Dennett — which is the reason
-            he eventually has the switch positions left unmarked on purpose.
+            Conceal the switch label and flip it. The body behaves the same, so the
+            behaviour does not reveal which processor is in control.
           </p>
         }
         significance={
           <>
             <p>
-              A criterion of identity that delivers an answer nobody — including the
-              person themselves — could ever detect is in a difficult spot. That is the
-              pressure Hubert puts on brain continuity: it still gives a verdict, but
-              the verdict has become invisible.
+              Hubert puts pressure on brain continuity because it makes control switch
+              between two processors with no visible change.
             </p>
             <p>
-              Dennett draws the practical conclusion rather than the metaphysical one.
-              He has a spare brain. It makes no difference which one he runs, and the
-              wear and fatigue on his body does not tire either of them, whether it is
-              driving the body or merely spilling its output into thin air.
+              This still does not settle whether control, consciousness, and personal
+              identity move together.
             </p>
           </>
         }

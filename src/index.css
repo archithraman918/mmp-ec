@@ -16,6 +16,9 @@
   --color-hubert: #fbbf24;
   --color-hubert-dim: #b45309;
   --color-dennett: #e2e8f0;
+  /* Helper text stays readable on both the page and glass panels. */
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #7c8da7;
 
   --color-sensory: #34d399;
   --color-motor: #f472b6;

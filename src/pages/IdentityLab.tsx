@@ -1,4 +1,4 @@
-﻿import { useEffect, type ReactNode } from 'react'
+﻿import { useEffect, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SystemDiagram } from '../components/viz/SystemDiagram'
 import { SystemReadout } from '../components/viz/SystemReadout'
@@ -63,20 +63,132 @@ export default function IdentityLab() {
   const concealed = report.concealed
   const firstPerson = state.perspective === 'first-person'
   const bodies: BodyId[] = ['hamlet', 'fortinbras']
+  const [mission, setMission] = useState<1 | 2 | 3 | null>(null)
+  const [missionStartProcessor, setMissionStartProcessor] = useState(state.activeProcessor)
+
+  const startMission = (id: 1 | 2 | 3) => {
+    setMission(id)
+    if (id === 1) {
+      applyPreset('extracted')
+      patch({
+        channels: {
+          vision: true,
+          hearing: true,
+          touch: true,
+          speech: true,
+          movement: true,
+        },
+        motorEnabled: true,
+      })
+    }
+    if (id === 2) {
+      applyPreset('hubert-parallel')
+      patch({
+        hubertRevealed: true,
+        hubertRunning: true,
+        sensoryToYorick: true,
+        sensoryToHubert: false,
+        switchLabelled: true,
+      })
+    }
+    if (id === 3) {
+      applyPreset('hubert-parallel')
+      patch({
+        hubertRevealed: true,
+        hubertRunning: true,
+        switchLabelled: false,
+      })
+      setMissionStartProcessor('yorick')
+    }
+  }
+
+  const missionComplete =
+    mission === 1
+      ? state.channels.vision && !state.motorEnabled
+      : mission === 2
+        ? state.sensoryToYorick && state.sensoryToHubert && state.hubertRunning
+        : mission === 3
+          ? report.concealed && state.activeProcessor !== missionStartProcessor
+          : false
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6 lg:py-14">
       <SectionHeading
         eyebrow="Sandbox"
         title="Identity Laboratory"
-        lede="Every control below writes to the same state model that drives Story Mode, so the diagram, the readouts and the prose can never disagree. Nothing here is a chronological reenactment — set the system up however you like and see what the apparatus can and cannot tell you."
+        lede="Start with a guided challenge. Every switch updates the picture and the written result at the same time."
       />
+
+      <Panel className="mb-6 p-5 sm:p-6">
+        <div className="mb-4">
+          <Pill color="#22d3ee">Start here</Pill>
+          <h2 className="mt-3 text-xl font-medium text-slate-100">Try three short challenges</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            Select a challenge, follow its instruction, and watch the result below.
+          </p>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {[
+            {
+              id: 1 as const,
+              title: 'See without moving',
+              instruction: 'Keep vision working while all movement is blocked.',
+            },
+            {
+              id: 2 as const,
+              title: 'Same input, one controller',
+              instruction: 'Send sensory input to both processors. Only one should move the body.',
+            },
+            {
+              id: 3 as const,
+              title: 'The hidden switch',
+              instruction: 'Hide the switch label, then flip the master switch.',
+            },
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => startMission(item.id)}
+              aria-pressed={mission === item.id}
+              className={cn(
+                'rounded-xl border p-4 text-left transition-colors',
+                mission === item.id
+                  ? 'border-cyan-400/50 bg-cyan-400/10'
+                  : 'border-slate-400/20 bg-slate-950/25 hover:border-slate-300/40',
+              )}
+            >
+              <span className="text-sm font-semibold text-slate-100">
+                {item.id}. {item.title}
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-slate-400">
+                {item.instruction}
+              </span>
+            </button>
+          ))}
+        </div>
+        {mission && (
+          <div
+            aria-live="polite"
+            className={cn(
+              'mt-4 rounded-xl border p-3 text-sm',
+              missionComplete
+                ? 'border-emerald-400/35 bg-emerald-400/[0.08] text-emerald-100'
+                : 'border-amber-400/30 bg-amber-400/[0.06] text-amber-100',
+            )}
+          >
+            {missionComplete
+              ? 'Challenge complete. Check the diagram and result to see why it worked.'
+              : mission === 3
+                ? 'Now use “Flip master switch” in the Processor controls.'
+                : 'The starting setup is ready. Change the controls if you want to test it.'}
+          </div>
+        )}
+      </Panel>
 
       <div className="grid gap-6 xl:grid-cols-[360px_1fr]">
         {/* ------------------------- Controls ------------------------- */}
-        <div className="xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:self-start xl:overflow-y-auto">
+        <div className="order-2 xl:order-1 xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:self-start xl:overflow-y-auto">
           <Panel className="overflow-hidden">
-            <ControlGroup title="Story configurations" hint="Jump to a point in the narrative.">
+            <ControlGroup title="1 · Start with a scene" hint="Choose a ready-made setup from the story.">
               <div className="space-y-1.5">
                 {PRESETS.map((p) => (
                   <button
@@ -95,7 +207,7 @@ export default function IdentityLab() {
               </div>
             </ControlGroup>
 
-            <ControlGroup title="Processors">
+            <ControlGroup title="2 · Processor controls">
               <Toggle
                 checked={state.hubertRevealed}
                 onChange={(v) =>
@@ -119,8 +231,8 @@ export default function IdentityLab() {
             </ControlGroup>
 
             <ControlGroup
-              title="Master switch"
-              hint="Which processor's output reaches the muscles."
+              title="3 · Choose who controls the body"
+              hint="The selected processor sends commands to the muscles."
             >
               <div className="mb-3 grid grid-cols-2 gap-2" role="group" aria-label="Active processor">
                 {(['yorick', 'hubert'] as const).map((pid) => {
@@ -154,9 +266,9 @@ export default function IdentityLab() {
               <Button
                 className="w-full"
                 onClick={flipSwitch}
-                disabled={!state.hubertRunning}
+                disabled={!state.hubertRunning || state.secondBodyConnected}
               >
-                Flip master switch
+                {state.secondBodyConnected ? 'Fixed while two bodies are connected' : 'Flip master switch'}
               </Button>
               <div className="mt-2">
                 <Toggle
@@ -169,7 +281,7 @@ export default function IdentityLab() {
               </div>
             </ControlGroup>
 
-            <ControlGroup title="Connected body">
+            <ControlGroup title="4 · Choose the body">
               <div className="mb-2 grid grid-cols-3 gap-2" role="group" aria-label="Connected body">
                 {bodies.map((b) => {
                   const on = state.connectedBody === b
@@ -212,8 +324,8 @@ export default function IdentityLab() {
             </ControlGroup>
 
             <ControlGroup
-              title="Sensory pathways"
-              hint="Body to processor. Severing these is what happened under Tulsa."
+              title="5 · Choose what can be sensed"
+              hint="These signals travel from the body to the processor."
             >
               {SENSORY_CHANNELS.map((c) => (
                 <Toggle
@@ -242,8 +354,8 @@ export default function IdentityLab() {
             </ControlGroup>
 
             <ControlGroup
-              title="Motor pathways"
-              hint="Selected processor to body. Only one processor can drive the muscles."
+              title="6 · Choose what can move"
+              hint="These signals travel from the selected processor to the body."
             >
               {MOTOR_CHANNELS.map((c) => (
                 <Toggle
@@ -265,7 +377,14 @@ export default function IdentityLab() {
               </div>
             </ControlGroup>
 
-            <ControlGroup title="Synchrony">
+            <details className="border-t border-slate-400/12">
+              <summary className="cursor-pointer px-4 py-4 text-sm font-medium text-slate-200">
+                More controls
+                <span className="ml-2 text-xs font-normal text-slate-400">
+                  synchrony, viewpoint, and hypothetical
+                </span>
+              </summary>
+            <ControlGroup title="How similar are the processors?">
               <Toggle
                 checked={state.synchronized}
                 onChange={(v) => patch({ synchronized: v, divergence: v ? 0 : 0.5 })}
@@ -345,11 +464,12 @@ export default function IdentityLab() {
                 Reset the apparatus
               </Button>
             </ControlGroup>
+            </details>
           </Panel>
         </div>
 
         {/* ------------------------- Visualisation ------------------------- */}
-        <div className="space-y-6">
+        <div className="order-1 min-w-0 space-y-6 xl:order-2">
           <Panel className="p-4 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <Pill color="#22d3ee">{report.headline}</Pill>
@@ -362,10 +482,14 @@ export default function IdentityLab() {
                 state={state}
                 report={report}
                 animated={animated}
+                processorId={state.activeProcessor}
               />
             ) : (
               <SystemDiagram state={state} report={report} animated={animated} />
             )}
+            <div className="sr-only" aria-live="polite">
+              {report.headline}. {report.detail} {report.bodyAction}
+            </div>
           </Panel>
 
           <div className="grid gap-6 lg:grid-cols-2">

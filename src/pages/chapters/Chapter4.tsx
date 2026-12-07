@@ -81,19 +81,16 @@ export default function Chapter4() {
     <div className="space-y-8">
       <Prose>
         <p>
-          The doctors are satisfied, so Dennett leaves his brain in Houston and takes a
-          helicopter to Tulsa. He notes the phrasing — “that’s how I would put it, just
-          off the top of my head as it were” — and reflects that his earlier panic was
-          overblown. He is simply in two places at once.
+          Dennett leaves his brain in Houston and takes the radio-controlled body to
+          Tulsa. At first every link works.
         </p>
         <p>
-          A mile underground he finds the warhead and is very glad indeed that he left
-          his brain behind. Then the transceivers start to fail.
+          Underground, the radio links begin to fail one by one.
         </p>
       </Prose>
 
       <Stage
-        label="Interactive"
+        label="Try it"
         title="Lose the links, one at a time"
         aside={
           <div className="flex flex-wrap items-center gap-3">
@@ -162,52 +159,27 @@ export default function Chapter4() {
         <>
           <Prose>
             <p>
-              Recognition is not immediate. It takes several very anxious minutes before
-              it dawns on him that his body is lying several hundred miles away, heart
-              pulsing and lungs respirating but otherwise as dead as the body of any
-              heart-transplant donor, its skull packed with useless broken electronic
-              gear.
+              When the last link breaks, Dennett can no longer sense or control the body
+              under Tulsa. The body remains alive but unresponsive.
             </p>
             <p>
-              And then something strange: the perspective shift he had found nearly
-              impossible in the laboratory now happens by itself. He can still think
-              himself back into the body under Tulsa, but it takes effort to sustain,
-              and it is now plainly the illusion.
+              His point of view now seems to be in Houston with the brain. The shift he
+              could not force earlier now happens on its own.
             </p>
           </Prose>
 
-          <Callout kind="warning" title="The argument he flags as suspicious">
+          <Callout kind="warning" title="Do not jump to this conclusion">
             <p>
-              Dennett notices he has an argument. As the last radio signal died, did he
-              not travel from Tulsa to Houston at the speed of light, without any
-              increase in mass? What made that journey was surely himself — the massless
-              centre of his being. A demonstration of the immateriality of the soul,
-              built entirely out of physicalist premises.
-            </p>
-            <p>
-              He introduces this as “one of those rushes of revelation of which we
-              should be suspicious”, and he is right to. Nothing physical travelled. What
-              changed is which description of his location is apt, and the absence of
-              mass transfer is exactly what you would expect when no object has moved.
-              Treat this passage as a specimen, not a conclusion.
+              Dennett jokes that he traveled from Tulsa to Houston without moving any
+              mass. He immediately warns that this feeling is not proof of an
+              immaterial soul. No physical object changed location.
             </p>
           </Callout>
 
           <Prose>
             <p>
-              The joy of the discovery carries him through some very bad hours. Panic
-              and nausea arrive stripped of their usual bodily signature — no adrenalin
-              rush of tingles in the arms, no pounding heart, no premonitory salivation.
-              A dread sinking feeling in his bowels briefly raises the hope that he is
-              being reconnected, until its isolation convinces him it is simply the
-              first of the phantom-body hallucinations any amputee would expect.
-            </p>
-            <p>
-              He is, in his words, simultaneously fired up about how to communicate his
-              discovery to the journals and bitter, lonely and filled with dread. Then
-              the team sedates him, and he wakes to his favourite Brahms piano trio
-              played in magnificent fidelity, directly into his auditory nerve. So{' '}
-              <em>that</em> was why they wanted the list of his favourite recordings.
+              The story describes Dennett as frightened, lonely, and still able to
+              think. The team later sends music directly to his auditory nerve.
             </p>
           </Prose>
         </>
@@ -241,15 +213,12 @@ export default function Chapter4() {
         significance={
           <>
             <p>
-              This chapter separates two things that chapter three only distinguished in
-              principle. Consciousness continues throughout — he is awake, frightened and
-              reasoning the entire time. What ends is his point of view on the world and
-              his capacity to act. A mind with no inputs and no outputs is not thereby a
-              mind that has stopped.
+              In the story, Dennett continues thinking after the links fail. What ends
+              is his sensory connection to the body and his ability to control it.
             </p>
             <p>
-              Keep that separation in hand. The essay’s final scene depends on it
-              completely.
+              This does not prove that disconnection always preserves consciousness. It
+              states what this thought experiment asks us to imagine.
             </p>
           </>
         }

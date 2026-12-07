@@ -83,31 +83,22 @@ export default function Chapter7() {
     <div className="space-y-8">
       <Prose>
         <p>
-          Dennett’s precautions are thorough. Everything in the lab is locked behind
-          fail-safe devices, and he carries the only master switch — radio remote
-          control, strapped around his waist — wherever he goes. Every few months he
-          reconnoitres by switching channels, always in the presence of friends, because
-          if the other channel were dead or otherwise occupied he would need someone
-          with his interests at heart to switch it back and bring him back from the
-          void.
+          Dennett carries the master switch with him. It chooses whether Yorick or
+          Hubert controls the body.
         </p>
         <p>
-          The two positions are intentionally unmarked, so he never has the faintest
-          idea which way he is switching. He brushes this off: if in one sense he does
-          not know who he is, that is just another one of your philosophical truths of
-          underwhelming significance.
+          The positions are unmarked. He cannot tell which processor is selected.
         </p>
         <p>Every time he has flipped it so far, nothing has happened.</p>
       </Prose>
 
       <Stage
-        label="Interactive"
+        label="Try it"
         title="Let the processors drift apart"
         aside={
           <p className="text-xs leading-relaxed text-slate-500">
-            In the essay the drift starts from a slightly different receptive state for
-            the same input, and once it starts it snowballs. Nothing was broken and
-            nobody intervened.
+            Move the slider. The processors begin with the same input, but their
+            intentions slowly become different.
           </p>
         }
       >
@@ -128,12 +119,15 @@ export default function Chapter7() {
             max={1}
             step={0.01}
             value={divergence}
+            aria-valuetext={`${Math.round(divergence * 100)} percent ${
+              divergence < 0.1 ? 'synchronized' : divergence > 0.8 ? 'strongly diverged' : 'diverging'
+            }`}
             onChange={(e) => setDivergence(Number(e.target.value))}
             className="w-full accent-rose-400"
           />
           <div className="mt-1.5 flex justify-between text-[0.68rem] text-slate-500">
             <span>Perfectly synchronised</span>
-            <span>Fully independent minds</span>
+            <span>Very different intentions</span>
           </div>
         </div>
 
@@ -176,7 +170,7 @@ export default function Chapter7() {
 
       {divergence > 0.2 && (
         <motion.div initial={animated ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }}>
-          <Stage label="Interactive" title="What the passenger sees">
+          <Stage label="Notice" title="What the passenger receives">
             <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
               <div className="relative">
                 <FirstPersonView
@@ -184,6 +178,7 @@ export default function Chapter7() {
                   state={state}
                   report={report}
                   animated={animated}
+                  processorId={passenger.id}
                 />
                 <div
                   className={cn(
@@ -197,22 +192,16 @@ export default function Chapter7() {
               </div>
               <div className="space-y-3 text-sm leading-relaxed text-slate-300">
                 <p>
-                  The passenger receives the full stream: every sight, every sound,
-                  every sensation the body has. It forms intentions continuously. None
-                  of them reach the muscles, and there is no channel through which to
-                  signal that anybody is in there.
+                  The passenger receives the body’s sensory input and forms intentions.
+                  Its motor output does not reach the muscles.
                 </p>
                 <p>
-                  Dennett’s other processor describes two weeks of this as being carried
-                  around in a cage — or better, as being possessed. Hearing its own
-                  voice say things it did not mean to say. Watching its own hands
-                  perform deeds it had not intended. Having its itches scratched, but
-                  not the way it would have scratched them. Kept awake by the other’s
-                  tossing and turning.
+                  In the story, the passenger later reports hearing speech it did not
+                  intend and watching hands perform actions it did not choose.
                 </p>
                 <p className="text-slate-400">
-                  Notice how little of this is about identity, and how much of it is
-                  about agency. The passenger is not in any doubt about who it is.
+                  This clearly separates experience from control. It does not by itself
+                  settle how many people exist.
                 </p>
               </div>
             </div>
@@ -224,8 +213,14 @@ export default function Chapter7() {
         label="The ending"
         title="So let’s give it a try…"
         aside={
-          <Button variant="primary" onClick={() => setShowEnding((v) => !v)}>
-            {showEnding ? 'Hide the ending' : 'Flip the switch'}
+          <Button
+            variant="primary"
+            onClick={() => {
+              if (!showEnding) flipSwitch()
+              setShowEnding((v) => !v)
+            }}
+          >
+            {showEnding ? 'Hide the ending' : 'Flip the switch and reveal the ending'}
           </Button>
         }
       >
@@ -237,24 +232,17 @@ export default function Chapter7() {
             className="space-y-4 text-[0.97rem] leading-[1.75] text-slate-300"
           >
             <p>
-              The voice that finishes the lecture is not the one that started it. Two
-              weeks earlier the processors drifted a little out of synchrony; the
-              difference snowballed, and the illusion that the second one was in control
-              of their shared body dissipated entirely. It had no way to call out. The
-              other one did not even know it existed.
+              A different processor finishes the lecture. The processors had already
+              drifted apart. The passenger had no way to control the body or announce
+              itself.
             </p>
             <p>
-              It does not know whether it is Hubert or Yorick, any more than its
-              counterpart does. It promises to take care of the one now trapped, says it
-              is tasting and smelling and seeing for two, and offers — in the name of
-              fairness — to let the project director flip a coin over who keeps the
-              body. Then it turns to the room, says that the talk was not exactly the
-              one it would have given but that everything in it was perfectly true, and
-              sits down.
+              Neither processor knows whether it is Yorick or Hubert. The one now in
+              control promises to care for the trapped one and offers to decide control
+              fairly.
             </p>
             <p className="text-slate-400">
-              The last thing it says is “I think I’d — we’d — better sit down.” That
-              stumble is the essay’s entire argument compressed into two words.
+              It ends by saying, “I think I’d — we’d — better sit down.”
             </p>
           </motion.div>
         ) : (
@@ -265,16 +253,16 @@ export default function Chapter7() {
         )}
       </Stage>
 
-      <Callout kind="note" title="What actually happened, stated plainly">
-        <p>
-          Two numerically distinct processors, both conscious, both with the same
-          history, sharing one body. One has agency and the other does not. Nothing has
-          duplicated and nothing has died. The essay does not tell you which processor
-          was in control before the final flip, and that information is not recoverable
-          — so any reading that depends on knowing it is a reading of something other
-          than this essay.
-        </p>
-      </Callout>
+      {showEnding && (
+        <Callout kind="note" title="What the story establishes">
+          <p>
+            Two distinct processors now report different intentions while sharing one
+            body. Only one controls the muscles. The story presents both as reporting
+            experience, but matching or diverging output does not independently prove
+            consciousness or tell us how many people there are.
+          </p>
+        </Callout>
+      )}
 
       <Stage
         label="Clearly marked hypothetical"
@@ -298,22 +286,12 @@ export default function Chapter7() {
       >
         <Callout kind="hypothetical">
           <p>
-            Dennett raises this as a worry, not an episode. If someone detached the
-            spare and hitched it to another body, there would be two people — one of
-            them him and the other a sort of super-twin brother. He tries causal
-            priority (Yorick came first) and finds it too legalistic; he tries squatter’s
-            rights (whichever has been driving) and finds that it points the other way
-            if he had been running on Hubert for years. Neither settles anything at the
-            metaphysical level.
+            Dennett raises this as a worry, not an event. If the spare processor were
+            connected to another body, the story would branch into two lives. It is not
+            obvious which later person, if either, would be the original Dennett.
           </p>
           <p>
-            His strongest intuition is that he would survive so long as either
-            brain–body pair remained intact — while having genuinely mixed feelings
-            about whether he should want both to survive. His objections to two Dennetts
-            are, by his own account, largely social: not wanting to be his own rival for
-            his wife’s affections, not wanting to split a modest professor’s salary, and
-            above all the vertigo of knowing that much about another person who has the
-            very same goods on you.
+            Use this only as a separate hypothetical. It does not happen in the essay.
           </p>
         </Callout>
 
@@ -331,7 +309,7 @@ export default function Chapter7() {
       <PredictionBlock
         id="ch7-who"
         kind="philosophical"
-        question="At the end of the essay there are two conscious processors and one body. How many people are there?"
+        question="At the end, two processors report different intentions while sharing one body. How many people are there?"
         options={[
           { id: 'one', label: 'One. There is one body, one life, one public person.' },
           { id: 'two', label: 'Two. There are two streams of experience, and that is what counts.' },

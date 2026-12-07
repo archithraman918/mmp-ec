@@ -8,6 +8,7 @@ export interface ChapterMeta {
   /** Laboratory preset that matches this point in the story. */
   preset: string
   minutes: number
+  predictionId: string
 }
 
 export const CHAPTERS: ChapterMeta[] = [
@@ -15,52 +16,57 @@ export const CHAPTERS: ChapterMeta[] = [
     id: 'characters',
     number: 1,
     title: 'Meet the Characters',
-    subtitle: 'Four nameable things and one person who is none of them.',
+    subtitle: 'Meet the brain, the bodies, the computer, and the person at the center of the puzzle.',
     concepts: ['personal-identity', 'numerical-vs-qualitative', 'thought-experiment'],
     preset: 'intact',
     minutes: 2,
+    predictionId: 'ch1-which-is-dennett',
   },
   {
     id: 'extraction',
     number: 2,
     title: 'The Brain Extraction',
-    subtitle: 'Yorick goes into the vat. Every nerve becomes a radio link.',
+    subtitle: 'The brain moves to a vat. The body stays connected by radio.',
     concepts: ['mind-body-problem', 'physicalism', 'personal-location'],
     preset: 'extracted',
     minutes: 2,
+    predictionId: 'ch2-location',
   },
   {
     id: 'here',
     number: 3,
     title: 'Where Is “Here”?',
-    subtitle: 'Dennett tries to think himself into the vat, and cannot.',
+    subtitle: 'The brain is in the vat, but Dennett’s point of view seems to be with the body.',
     concepts: ['indexical-thought', 'point-of-view', 'personal-location', 'consciousness'],
     preset: 'extracted',
     minutes: 3,
+    predictionId: 'ch3-indexical',
   },
   {
     id: 'disconnection',
     number: 4,
-    title: 'The Oklahoma Incident',
-    subtitle: 'The links fail one at a time, and then all at once.',
+    title: 'The Links Fail',
+    subtitle: 'Hearing, speech, movement, and vision disappear one at a time.',
     concepts: ['disembodiment', 'point-of-view', 'consciousness', 'agency'],
     preset: 'tulsa-failing',
     minutes: 3,
+    predictionId: 'ch4-relocation',
   },
   {
     id: 'fortinbras',
     number: 5,
     title: 'A New Body',
-    subtitle: 'Same brain, same memories, unfamiliar face in the mirror.',
+    subtitle: 'The same brain and memories are connected to a different body.',
     concepts: ['bodily-continuity', 'psychological-continuity', 'personal-identity'],
     preset: 'fortinbras',
     minutes: 2,
+    predictionId: 'ch5-new-body',
   },
   {
     id: 'hubert',
     number: 6,
-    title: 'The Hubert Revelation',
-    subtitle: 'A spare brain that was running the whole time.',
+    title: 'Meet Hubert',
+    subtitle: 'A computer copy has been processing the same input as Yorick.',
     concepts: [
       'functionalism',
       'multiple-realizability',
@@ -69,15 +75,17 @@ export const CHAPTERS: ChapterMeta[] = [
     ],
     preset: 'hubert-parallel',
     minutes: 3,
+    predictionId: 'ch6-hubert-built',
   },
   {
     id: 'divergence',
     number: 7,
     title: 'Divergence',
-    subtitle: 'Two streams of experience, one set of hands.',
+    subtitle: 'The processors begin to want different things, but only one controls the body.',
     concepts: ['agency', 'branching', 'consciousness', 'numerical-vs-qualitative'],
     preset: 'diverged',
     minutes: 3,
+    predictionId: 'ch7-who',
   },
 ]
 

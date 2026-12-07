@@ -24,11 +24,11 @@ export const CHARACTERS: Character[] = [
     kind: 'processor',
     color: '#22d3ee',
     nameOrigin:
-      'The jester’s skull Hamlet holds in the graveyard scene. Dennett names his brain after a skull he can stand and look at.',
+      'Yorick is the skull in Shakespeare’s Hamlet.',
     summary:
-      'Dennett’s own brain, surgically removed and kept alive in a life-support vat at the Manned Spacecraft Center in Houston. Every nerve that was cut is replaced by a pair of miniature radio transceivers, one on the brain and one on the nerve stump, so no connection is lost — only stretched.',
+      'Dennett’s biological brain. Surgeons remove it, keep it alive in a vat, and replace every cut nerve with a radio link.',
     significance:
-      'Yorick is the obvious candidate for “where Dennett really is”, and the essay spends most of its length showing why that answer is harder to defend than it looks. Dennett can stand outside the vat and stare at Yorick without feeling that he is looking at himself.',
+      'Yorick is a natural candidate for Dennett’s location, but Dennett can stand outside the vat and look at it without feeling that he is in the vat.',
     appearsIn: 'Named in the laboratory, just after the operation.',
     links: [
       { to: 'hamlet', note: 'Originally housed inside Hamlet’s skull; later drives it by radio.' },
@@ -43,11 +43,11 @@ export const CHARACTERS: Character[] = [
     kind: 'body',
     color: '#60a5fa',
     nameOrigin:
-      'The prince who holds the skull. Dennett’s body is the thing that carries the relationship to Yorick around.',
+      'Hamlet is the prince who holds Yorick’s skull in Shakespeare’s play.',
     summary:
-      'Dennett’s original body, walking around with an empty cranium and two small antennae poking through titanium ports in the skull. It is sent down a radioactive shaft under Tulsa, Oklahoma to retrieve a stranded warhead.',
+      'Dennett’s original body. It has an empty skull and communicates with Yorick by radio.',
     significance:
-      'Hamlet is what makes the location question vivid: Dennett can see, hear and act in Oklahoma while the processing happens in Texas. When the links fail, Hamlet is left alive but completely cut off, and is never recovered.',
+      'Hamlet senses and acts in Oklahoma while the processing happens in Texas. It is lost when the links fail.',
     appearsIn: 'Named in the laboratory; lost under Tulsa in the fourth chapter.',
     links: [
       { to: 'yorick', note: 'Sends sensory signals to Yorick and receives motor commands back.' },
@@ -61,11 +61,11 @@ export const CHARACTERS: Character[] = [
     kind: 'body',
     color: '#a78bfa',
     nameOrigin:
-      'The outsider who inherits the kingdom at the end of the play. A body Dennett inherits rather than grew.',
+      'Fortinbras inherits the kingdom at the end of Shakespeare’s play.',
     summary:
-      'A new body supplied after Hamlet is lost. Dennett wakes from roughly a year of sleep to an unfamiliar bearded face in the mirror, and the project director will not say where the body came from. The antennae are still there: Yorick is still in the vat.',
+      'The replacement body connected to Yorick after Hamlet is lost.',
     significance:
-      'Fortinbras tests whether bodily continuity matters. Dennett reports that the person survived the swap intact and that even the novelty of the new body wore off completely. This is the essay’s cleanest counterexample to a purely bodily criterion of identity.',
+      'Fortinbras tests whether a person can survive a complete change of body.',
     appearsIn: 'Chapter five, after the year-long sleep.',
     links: [
       { to: 'yorick', note: 'Driven by Yorick after the re-embodiment.' },
@@ -79,11 +79,11 @@ export const CHARACTERS: Character[] = [
     kind: 'processor',
     color: '#fbbf24',
     nameOrigin:
-      'Dennett says the name is “obscure” to him. It is not a Shakespeare character, which quietly marks Hubert as the one thing in the system that is not part of the original cast.',
+      'Unlike the other component names, Hubert does not come from Shakespeare’s Hamlet.',
     summary:
-      'A computer program built before the first operation that reproduces both the complete information-processing structure and the computational speed of Dennett’s brain. It was fed exactly the same input as Yorick for weeks, and its output matched, signal for signal.',
+      'A fictional computer duplicate of Yorick’s processing structure and speed. It receives the same input and produces matching output.',
     significance:
-      'Hubert makes the identity question unavoidable. If a duplicate can take over mid-sentence with nothing but a click, then whatever makes Dennett who he is cannot be the particular lump of tissue in the vat. Dennett is careful to note that matching outputs do not by themselves prove the functional structure was copied — only that the empirical support is “greatly encouraging”.',
+      'Hubert puts pressure on brain continuity because it can control the body with no visible change. The case does not prove that Hubert is conscious or that it is Dennett.',
     appearsIn:
       'Revealed in chapter six, though it was built before the very first operation.',
     links: [
@@ -100,9 +100,9 @@ export const CHARACTERS: Character[] = [
     nameOrigin:
       'The only name in the cast that is not assigned to a piece of hardware.',
     summary:
-      'Not a component. Yorick, Hamlet, Fortinbras and Hubert are all things you could put in a crate and ship. Dennett is the person those things are supposed to add up to, and the whole essay is an attempt to find out where and what that is.',
+      'The person whose location and identity the story asks us to consider.',
     significance:
-      'Keeping Dennett distinct from every nameable part is the essay’s central move. Each proposed answer — the body, the brain, the point of view — turns out to be either refutable or true in a way that drains the question of interest.',
+      'The story does not begin by assuming that Dennett is identical to one particular component.',
     appearsIn: 'Throughout. Deliberately never resolved.',
     links: [
       { to: 'yorick', note: 'Candidate location: where the processing happens.' },

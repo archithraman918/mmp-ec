@@ -13,6 +13,12 @@ function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
+    window.requestAnimationFrame(() => {
+      const main = document.querySelector<HTMLElement>('main')
+      if (main) {
+        main.focus({ preventScroll: true })
+      }
+    })
   }, [pathname])
   return null
 }
@@ -30,7 +36,7 @@ export default function App() {
       <Nav />
       <ScrollToTop />
 
-      <main id="main" className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Routes>
           <Route path="/" element={<Introduction />} />
           <Route path="/story" element={<StoryMode />} />

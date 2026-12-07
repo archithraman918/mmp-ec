@@ -7,7 +7,7 @@ import {
   THEORIES_BY_ID,
   VERDICT_META,
 } from '../data/theories'
-import { Callout, Panel, Pill, SectionHeading } from '../components/ui/primitives'
+import { Button, Callout, ChoiceGroup, Panel, Pill, SectionHeading } from '../components/ui/primitives'
 import { useMotionEnabled } from '../state/progress'
 import { cn } from '../lib/cn'
 
@@ -15,6 +15,8 @@ export default function TheoryExplorer() {
   const animated = useMotionEnabled()
   const [theoryId, setTheoryId] = useState('psychological')
   const [scenarioId, setScenarioId] = useState('new-body')
+  const [prediction, setPrediction] = useState<string>()
+  const [revealed, setRevealed] = useState(false)
 
   const theory = THEORIES_BY_ID[theoryId]
   const scenario = SCENARIOS.find((s) => s.id === scenarioId)!
@@ -24,14 +26,40 @@ export default function TheoryExplorer() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
       <SectionHeading
-        eyebrow="Four criteria, five scenarios"
-        title="Theory Explorer"
-        lede="Pick a theory of personal identity and a point in the story, and see what that theory is committed to saying. None of these is the right answer; each is a different bet about what a person fundamentally is, and each pays off in some cases and goes badly wrong in others."
+        eyebrow="Compare ideas"
+        title="What Does Each View Say?"
+        lede="Choose a story event, choose a view, make a prediction, and then reveal its answer."
       />
 
+      <Panel className="mb-5 p-5 sm:p-6">
+        <p className="text-sm font-semibold text-cyan-100">1 · Choose a story event</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SCENARIOS.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => {
+                setScenarioId(item.id)
+                setPrediction(undefined)
+                setRevealed(false)
+              }}
+              aria-pressed={scenarioId === item.id}
+              className={cn(
+                'rounded-lg border px-3 py-2 text-sm',
+                scenarioId === item.id
+                  ? 'border-cyan-400/50 bg-cyan-400/10 text-cyan-100'
+                  : 'border-slate-400/20 text-slate-300',
+              )}
+            >
+              {item.label}{item.hypothetical ? ' (hypothetical)' : ''}
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{scenario.description}</p>
+      </Panel>
+
+      <p className="mb-2 text-sm font-semibold text-cyan-100">2 · Choose a view</p>
       {/* Theory selector */}
       <div
-        role="tablist"
         aria-label="Theories of personal identity"
         className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
       >
@@ -40,9 +68,12 @@ export default function TheoryExplorer() {
           return (
             <button
               key={t.id}
-              role="tab"
-              aria-selected={on}
-              onClick={() => setTheoryId(t.id)}
+              aria-pressed={on}
+              onClick={() => {
+                setTheoryId(t.id)
+                setPrediction(undefined)
+                setRevealed(false)
+              }}
               className={cn(
                 'rounded-xl border p-4 text-left transition-colors',
                 on ? '' : 'border-slate-400/15 hover:border-slate-300/30 hover:bg-slate-100/[0.03]',
@@ -62,6 +93,32 @@ export default function TheoryExplorer() {
           )
         })}
       </div>
+
+      <Panel className="mb-6 p-5 sm:p-6">
+        <p className="mb-3 text-sm font-semibold text-cyan-100">
+          3 · What do you think {theory.name.toLowerCase()} will say?
+        </p>
+        <ChoiceGroup
+          name={`Prediction for ${theory.name}`}
+          value={prediction}
+          onChange={setPrediction}
+          disabled={revealed}
+          options={[
+            { id: 'survives', label: 'The person survives.' },
+            { id: 'ends', label: 'The person does not survive.' },
+            { id: 'unclear', label: 'The view cannot give a clear answer.' },
+            { id: 'silent', label: 'This view does not answer a personal-identity question.' },
+          ]}
+        />
+        <Button
+          className="mt-4"
+          variant="primary"
+          disabled={!prediction}
+          onClick={() => setRevealed(true)}
+        >
+          Reveal this view’s answer
+        </Button>
+      </Panel>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.25fr]">
         {/* ----- Theory detail ----- */}
@@ -124,35 +181,6 @@ export default function TheoryExplorer() {
 
         {/* ----- Scenario detail ----- */}
         <div className="min-w-0 space-y-4">
-          <div
-            role="tablist"
-            aria-label="Scenarios"
-            className="flex flex-wrap gap-1.5"
-          >
-            {SCENARIOS.map((s) => {
-              const on = s.id === scenarioId
-              return (
-                <button
-                  key={s.id}
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => setScenarioId(s.id)}
-                  className={cn(
-                    'rounded-lg border px-3 py-2 text-xs font-medium transition-colors',
-                    on
-                      ? 'border-cyan-400/50 bg-cyan-400/12 text-cyan-100'
-                      : 'border-slate-400/15 text-slate-400 hover:border-slate-300/30 hover:text-slate-200',
-                  )}
-                >
-                  {s.label}
-                  {s.hypothetical && (
-                    <span className="ml-1.5 text-[0.62rem] text-fuchsia-300">hyp.</span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-
           <Panel className="p-5 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-medium text-slate-100">{scenario.label}</h3>
@@ -160,7 +188,7 @@ export default function TheoryExplorer() {
             </div>
             <p className="text-sm leading-relaxed text-slate-400">{scenario.description}</p>
 
-            <motion.div
+            {revealed ? <motion.div
               key={`${theoryId}-${scenarioId}`}
               initial={animated ? { opacity: 0, y: 8 } : false}
               animate={{ opacity: 1, y: 0 }}
@@ -180,7 +208,11 @@ export default function TheoryExplorer() {
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-slate-300">{verdict.text}</p>
-            </motion.div>
+            </motion.div> : (
+              <div className="mt-5 rounded-xl border border-slate-400/20 p-4 text-sm text-slate-400">
+                Make a prediction above to reveal the answer.
+              </div>
+            )}
 
             <Link
               to={`/lab?preset=${scenario.preset}`}
@@ -191,7 +223,11 @@ export default function TheoryExplorer() {
           </Panel>
 
           {/* Comparison grid */}
-          <Panel className="overflow-hidden">
+          <details className="glass overflow-hidden rounded-2xl">
+            <summary className="cursor-pointer px-5 py-4 text-sm font-medium text-slate-200">
+              Compare all views and cases
+            </summary>
+          <Panel className="overflow-hidden rounded-none border-x-0 border-b-0">
             <div className="border-b border-slate-400/12 px-5 py-3.5">
               <h3 className="text-sm font-medium text-slate-200">
                 All four theories, all five scenarios
@@ -258,6 +294,7 @@ export default function TheoryExplorer() {
               </table>
             </div>
           </Panel>
+          </details>
         </div>
       </div>
 
@@ -271,14 +308,11 @@ export default function TheoryExplorer() {
             identity rather than a solution to them.
           </p>
         </Callout>
-        <Callout kind="source" title="Where the essay actually lands">
+        <Callout kind="source" title="What the essay leaves open">
           <p>
-            Nowhere, deliberately. Dennett refutes bodily continuity, finds brain
-            continuity impossible to feel and then impossible to detect, lets
-            psychological continuity split in two, and never claims functionalism
-            settles the question. The value of the table above is not in finding the
-            winning column; it is in seeing exactly what each column would have to
-            explain away.
+            Dennett does not choose a winner. The cases put pressure on bodily, brain,
+            and psychological continuity in different ways. Functionalism explains how
+            mental states might be realized, but it does not decide personal identity.
           </p>
         </Callout>
       </div>

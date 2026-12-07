@@ -1,5 +1,5 @@
-﻿import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+﻿import { useMemo, useState, type ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
   CATEGORY_META,
@@ -39,11 +39,13 @@ function QuestionCard({
   q,
   bucket,
   showFeedback,
+  locked,
   index,
 }: {
   q: QuizQuestion
   bucket: RecordBucket
   showFeedback: boolean
+  locked: boolean
   index: number
 }) {
   const { progress, record } = useProgress()
@@ -63,21 +65,18 @@ function QuestionCard({
         {q.prompt}
       </h3>
 
-      <div role="radiogroup" aria-label={q.prompt} className="space-y-2">
+      <fieldset className="space-y-2">
+        <legend className="sr-only">{q.prompt}</legend>
         {q.options.map((o) => {
           const chosen = answer === o.id
-          const reveal = showFeedback && Boolean(answer)
+          const reveal = showFeedback && locked
           const isRight = o.id === q.correctId
           return (
             <div key={o.id}>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={chosen}
-                disabled={Boolean(answer)}
-                onClick={() => record(bucket, q.id, o.id)}
+              <label
                 className={cn(
                   'flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-relaxed transition-colors',
+                  locked ? 'cursor-default' : 'cursor-pointer',
                   !reveal &&
                     (chosen
                       ? 'border-cyan-400/50 bg-cyan-400/10 text-slate-100'
@@ -85,9 +84,17 @@ function QuestionCard({
                   reveal && isRight && 'border-emerald-400/50 bg-emerald-400/10 text-slate-100',
                   reveal && chosen && !isRight && 'border-rose-400/50 bg-rose-500/10 text-slate-100',
                   reveal && !chosen && !isRight && 'border-slate-400/12 text-slate-500',
-                  Boolean(answer) && 'cursor-default',
                 )}
               >
+                <input
+                  type="radio"
+                  name={q.id}
+                  value={o.id}
+                  checked={chosen}
+                  disabled={locked}
+                  onChange={() => record(bucket, q.id, o.id)}
+                  className="sr-only"
+                />
                 <span
                   aria-hidden
                   className={cn(
@@ -100,8 +107,8 @@ function QuestionCard({
                   {reveal && isRight ? '✓' : reveal && chosen ? '✕' : chosen ? '●' : ''}
                 </span>
                 <span>{o.label}</span>
-              </button>
-              {reveal && (chosen || isRight) && (
+              </label>
+              {reveal && (
                 <motion.p
                   initial={animated ? { opacity: 0 } : false}
                   animate={{ opacity: 1 }}
@@ -113,14 +120,14 @@ function QuestionCard({
             </div>
           )
         })}
-      </div>
+      </fieldset>
 
-      {Boolean(answer) && !showFeedback && (
+      {Boolean(answer) && locked && !showFeedback && (
         <p className="mt-3 text-xs text-slate-500">
           Answer recorded. Feedback is withheld so this stays a clean baseline.
         </p>
       )}
-      {showFeedback && Boolean(answer) && (
+      {showFeedback && locked && (
         <div className="mt-4 border-t border-slate-400/12 pt-3">
           <Link
             to={`/concepts?focus=${q.concept}`}
@@ -208,7 +215,7 @@ function Summary() {
               ? `You answered ${delta} more matched ${delta === 1 ? 'question' : 'questions'} correctly after working through the material.`
               : delta === 0
                 ? 'Your matched score was the same before and after. Check the table below to see whether you got the same ones right, or traded one for another.'
-                : `Your matched score went down by ${Math.abs(delta)}. That usually means a confident wrong answer replaced an uncertain right one — worth reading the explanations carefully.`}
+              : `Your matched score went down by ${Math.abs(delta)}. Compare the rows below to see which ideas changed.`}
           </p>
         </Callout>
       )}
@@ -259,7 +266,7 @@ function Summary() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel className="p-5">
           <p className="mb-3 text-[0.64rem] font-semibold tracking-[0.16em] text-emerald-300/80 uppercase">
-            Concepts you got right every time
+            Answered correctly in this assessment
           </p>
           {mastered.length ? (
             <div className="flex flex-wrap gap-1.5">
@@ -312,8 +319,7 @@ function Summary() {
             </ul>
           ) : (
             <p className="text-sm text-slate-500">
-              Nothing flagged yet. Either you have not started, or you got everything
-              right.
+              Nothing is listed yet. Finish the main assessment to see what needs review.
             </p>
           )}
         </Panel>
@@ -325,33 +331,109 @@ function Summary() {
 /* ------------------------------------------------------------------ */
 
 export default function Assessment() {
-  const [stage, setStage] = useState<Stage>('pre')
+  const [params, setParams] = useSearchParams()
+  const requestedStage = params.get('stage')
+  const initialStage = STAGES.some((item) => item.id === requestedStage)
+    ? (requestedStage as Stage)
+    : 'pre'
+  const [stage, setStage] = useState<Stage>(initialStage)
+  const [questionIndex, setQuestionIndex] = useState(0)
+  const [checked, setChecked] = useState<Set<string>>(() => new Set())
   const { progress } = useProgress()
 
-  const preDone = PRE_TEST.every((q) => progress.pre[q.id])
-  const postDone = POST_TEST.every((q) => progress.post[q.id])
+  const goStage = (next: Stage) => {
+    setStage(next)
+    setQuestionIndex(0)
+    setParams(next === 'pre' ? {} : { stage: next }, { replace: true })
+  }
 
-  const list = (qs: PairedQuestion[] | QuizQuestion[], bucket: RecordBucket, feedback: boolean) => (
-    <div className="space-y-4">
-      {qs.map((q, i) => (
-        <QuestionCard key={q.id} q={q} bucket={bucket} showFeedback={feedback} index={i} />
-      ))}
-    </div>
-  )
+  const questionFlow = (
+    questions: PairedQuestion[] | QuizQuestion[],
+    bucket: RecordBucket,
+    feedback: boolean,
+    finalAction: ReactNode,
+  ) => {
+    const index = Math.min(questionIndex, questions.length - 1)
+    const q = questions[index]
+    const answer = progress[bucket][q.id]
+    const isChecked = checked.has(q.id)
+    const canMove = feedback ? isChecked : Boolean(answer)
+    return (
+      <div className="space-y-5">
+        <div>
+          <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
+            <span>Question {index + 1} of {questions.length}</span>
+            <span>{Math.round(((index + 1) / questions.length) * 100)}%</span>
+          </div>
+          <div className="h-2 overflow-hidden rounded-full bg-slate-800">
+            <div
+              className="h-full rounded-full bg-cyan-400 transition-[width]"
+              style={{ width: `${((index + 1) / questions.length) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        <QuestionCard
+          q={q}
+          bucket={bucket}
+          showFeedback={feedback}
+          locked={isChecked}
+          index={index}
+        />
+
+        <Panel className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <Button
+            variant="ghost"
+            disabled={index === 0}
+            onClick={() => setQuestionIndex((value) => Math.max(0, value - 1))}
+          >
+            ← Previous
+          </Button>
+
+          {!isChecked && feedback ? (
+            <Button
+              variant="primary"
+              disabled={!answer}
+              onClick={() => setChecked((items) => new Set(items).add(q.id))}
+            >
+              Check my answer
+            </Button>
+          ) : index < questions.length - 1 ? (
+            <Button
+              variant="primary"
+              disabled={!canMove}
+              onClick={() => {
+                if (!feedback) setChecked((items) => new Set(items).add(q.id))
+                setQuestionIndex(index + 1)
+              }}
+            >
+              Save and continue →
+            </Button>
+          ) : canMove ? (
+            finalAction
+          ) : (
+            <Button variant="primary" disabled>
+              Choose an answer first
+            </Button>
+          )}
+        </Panel>
+      </div>
+    )
+  }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14">
       <SectionHeading
         eyebrow="Check yourself"
         title="Knowledge Assessment"
-        lede="A short baseline, fifteen questions with an explanation for every option, three reflections that are never graded, and a matched post-test so you — or your instructor — can see what actually changed."
+        lede="Answer one question at a time. Your answers stay on this device and are never submitted."
       />
 
       <nav aria-label="Assessment stages" className="mb-8 flex gap-1.5 overflow-x-auto pb-2">
         {STAGES.map((s) => (
           <button
             key={s.id}
-            onClick={() => setStage(s.id)}
+            onClick={() => goStage(s.id)}
             aria-current={stage === s.id ? 'page' : undefined}
             className={cn(
               'min-w-max rounded-lg border px-3.5 py-2.5 text-left transition-colors',
@@ -377,25 +459,17 @@ export default function Assessment() {
         <div className="space-y-5">
           <Callout kind="source" title="Why there is no feedback here">
             <p>
-              This is a baseline. If it told you the answers it would stop measuring
-              anything. Answer from what you already think, then go and work through
-              Story Mode and the laboratory. The post-test asks the same six things
-              about different cases.
+              Answer these six questions before the story. You will not see feedback
+              yet. This is not graded.
             </p>
           </Callout>
-          {list(PRE_TEST, 'pre', false)}
-          {preDone && (
-            <Panel className="p-5 text-center">
-              <p className="mb-4 text-sm text-slate-300">
-                Baseline recorded. Go and run the experiment.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <Link to="/story">
-                  <Button variant="primary">Start Story Mode →</Button>
-                </Link>
-                <Button onClick={() => setStage('quiz')}>Skip to the main assessment</Button>
-              </div>
-            </Panel>
+          {questionFlow(
+            PRE_TEST,
+            'pre',
+            false,
+            <Link to="/story">
+              <Button variant="primary">Start the story →</Button>
+            </Link>,
           )}
         </div>
       )}
@@ -404,18 +478,18 @@ export default function Assessment() {
         <div className="space-y-5">
           <Callout kind="note" title="How to read the feedback">
             <p>
-              These questions have defensible right answers about what the essay says
-              and what follows from it. That is different from the open questions in
-              Story Mode, where a reasonable position is never marked wrong. Every
-              option carries an explanation, including the ones you did not pick.
+              Choose an answer, then select “Check my answer.” You can change your
+              choice until you check it.
             </p>
           </Callout>
-          {list(QUIZ, 'quiz', true)}
-          <Panel className="p-5 text-center">
-            <Button variant="primary" onClick={() => setStage('reflect')}>
-              Continue to the reflections →
-            </Button>
-          </Panel>
+          {questionFlow(
+            QUIZ,
+            'quiz',
+            true,
+            <Button variant="primary" onClick={() => goStage('reflect')}>
+              Continue to reflections →
+            </Button>,
+          )}
         </div>
       )}
 
@@ -432,7 +506,7 @@ export default function Assessment() {
             <ReflectionBox key={r.id} id={r.id} prompt={r.prompt} />
           ))}
           <Panel className="p-5 text-center">
-            <Button variant="primary" onClick={() => setStage('post')}>
+            <Button variant="primary" onClick={() => goStage('post')}>
               Take the post-test →
             </Button>
           </Panel>
@@ -447,13 +521,13 @@ export default function Assessment() {
               using a different case. Explanations appear as you answer.
             </p>
           </Callout>
-          {list(POST_TEST, 'post', true)}
-          {postDone && (
-            <Panel className="p-5 text-center">
-              <Button variant="primary" onClick={() => setStage('summary')}>
-                See your summary →
-              </Button>
-            </Panel>
+          {questionFlow(
+            POST_TEST,
+            'post',
+            true,
+            <Button variant="primary" onClick={() => goStage('summary')}>
+              See your summary →
+            </Button>,
           )}
         </div>
       )}

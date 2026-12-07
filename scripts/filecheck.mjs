@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 const base = pathToFileURL(resolve(process.argv[2] ?? 'standalone/index.html')).href
-const routes = ['', '#/story/1', '#/lab', '#/theories', '#/concepts', '#/assessment', '#/guide']
+const routes = ['', '#/story/characters', '#/lab', '#/theories', '#/concepts', '#/assessment', '#/guide']
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
@@ -26,4 +26,5 @@ const stored = await page.evaluate(() => localStorage.getItem('where-am-i:progre
 if (!stored) problems.push('progress was not persisted to localStorage')
 
 await browser.close()
-console.log(problems.length ? problems.join('\n') : 'dist opens from file:// with no errors.')
+console.log(problems.length ? problems.join('\n') : 'Standalone build opens from file:// with no errors.')
+if (problems.length) process.exitCode = 1

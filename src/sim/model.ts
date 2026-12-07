@@ -34,6 +34,8 @@ export const CHANNEL_DIRECTION: Record<Channel, 'sensory' | 'motor'> = {
 }
 
 export interface SimulationState {
+  /** Whether Yorick is still in Hamlet's skull or has been moved to the vat. */
+  yorickLocation: 'in-body' | 'vat'
   /** Hubert is drawn and described only once the narrative has revealed it. */
   hubertRevealed: boolean
   /** Hubert is powered and clocked, whether or not it drives the body. */
@@ -126,6 +128,7 @@ export const allChannelsOff = (): Record<Channel, boolean> => ({
 })
 
 export const INITIAL_STATE: SimulationState = {
+  yorickLocation: 'in-body',
   hubertRevealed: false,
   hubertRunning: false,
   connectedBody: 'hamlet',
@@ -164,14 +167,14 @@ export const PRESETS: Preset[] = [
     id: 'intact',
     label: 'Before the operation',
     blurb: 'Yorick inside Hamlet’s skull. One brain, one body, no radio links.',
-    state: base({ connectedBody: 'hamlet' }),
+    state: base({ yorickLocation: 'in-body', connectedBody: 'hamlet' }),
   },
   {
     id: 'extracted',
     label: 'After the extraction',
     blurb:
       'Yorick is in the Houston vat; every nerve has been replaced by a pair of radio transceivers.',
-    state: base({ connectedBody: 'hamlet' }),
+    state: base({ yorickLocation: 'vat', connectedBody: 'hamlet' }),
   },
   {
     id: 'tulsa-failing',
@@ -179,6 +182,7 @@ export const PRESETS: Preset[] = [
     blurb:
       'Hearing, speech and limb movement have cut out. Vision and touch are still live.',
     state: base({
+      yorickLocation: 'vat',
       connectedBody: 'hamlet',
       channels: { ...allChannelsOn(), hearing: false, speech: false, movement: false },
     }),
@@ -189,6 +193,7 @@ export const PRESETS: Preset[] = [
     blurb:
       'The last link has broken. Yorick is awake in the vat with no body attached at all.',
     state: base({
+      yorickLocation: 'vat',
       connectedBody: null,
       channels: allChannelsOff(),
       motorEnabled: false,
@@ -198,7 +203,7 @@ export const PRESETS: Preset[] = [
     id: 'fortinbras',
     label: 'Re-embodied in Fortinbras',
     blurb: 'A new body, the same brain, all links restored.',
-    state: base({ connectedBody: 'fortinbras', hamletDestroyed: true }),
+    state: base({ yorickLocation: 'vat', connectedBody: 'fortinbras', hamletDestroyed: true }),
   },
   {
     id: 'hubert-parallel',
@@ -206,6 +211,7 @@ export const PRESETS: Preset[] = [
     blurb:
       'Both processors receive the same input. The master switch decides which one drives Fortinbras.',
     state: base({
+      yorickLocation: 'vat',
       connectedBody: 'fortinbras',
       hamletDestroyed: true,
       hubertRevealed: true,
@@ -220,6 +226,7 @@ export const PRESETS: Preset[] = [
     blurb:
       'The two processors now want different things, but only one of them moves the body.',
     state: base({
+      yorickLocation: 'vat',
       connectedBody: 'fortinbras',
       hamletDestroyed: true,
       hubertRevealed: true,
@@ -236,6 +243,7 @@ export const PRESETS: Preset[] = [
     blurb:
       'Never happens in the essay. Each processor drives a body of its own.',
     state: base({
+      yorickLocation: 'vat',
       connectedBody: 'fortinbras',
       hamletDestroyed: true,
       hubertRevealed: true,
@@ -318,6 +326,7 @@ export function deriveSystem(s: SimulationState): SystemReport {
   const bodyId = s.connectedBody
   const hasBody = bodyId !== null
 
+  const intactArrangement = s.yorickLocation === 'in-body'
   const liveSensory = hasBody
     ? SENSORY_CHANNELS.filter((c) => s.channels[c])
     : []
@@ -339,13 +348,14 @@ export function deriveSystem(s: SimulationState): SystemReport {
     const present = id === 'yorick' ? true : hubertPresent
     const powered = id === 'yorick' ? true : hubertPowered
     const routed = id === 'yorick' ? s.sensoryToYorick : s.sensoryToHubert
-    const receiving = powered && routed ? liveSensory : []
 
     const isSelected = s.activeProcessor === id
     const drivesSecondBody =
       s.secondBodyConnected && s.secondBodyProcessor === id && !isSelected
+    const receiving = powered && (routed || drivesSecondBody) ? liveSensory : []
 
-    const hasControl = powered && isSelected && controlReaches
+    const hasControl =
+      powered && controlReaches && (isSelected || drivesSecondBody)
     const driving = hasControl ? liveMotor : []
 
     let intention: string
@@ -366,7 +376,7 @@ export function deriveSystem(s: SimulationState): SystemReport {
     } else {
       experience = `Receiving ${describeChannelList(
         receiving.map((c) => CHANNEL_LABEL[c].toLowerCase()),
-      )} from ${bodyName}.`
+      )} from ${drivesSecondBody ? BODY_META.rosencrantz.name : bodyName}.`
     }
 
     let agency: string
@@ -407,7 +417,9 @@ export function deriveSystem(s: SimulationState): SystemReport {
   const fullyDisembodied = !hasBody || (liveSensory.length === 0 && liveMotor.length === 0)
 
   let bodyAction: string
-  if (!hasBody) {
+  if (intactArrangement && bodyId === 'hamlet') {
+    bodyAction = 'Hamlet acts as one ordinary brain–body system.'
+  } else if (!hasBody) {
     bodyAction = 'No body is connected.'
   } else if (!activeReport.powered) {
     bodyAction = `${BODY_META[bodyId].name} is inert — the selected processor is not running.`
@@ -420,7 +432,11 @@ export function deriveSystem(s: SimulationState): SystemReport {
   let headline: string
   let detail: string
 
-  if (!hasBody) {
+  if (intactArrangement && bodyId === 'hamlet') {
+    headline = 'One brain in one body'
+    detail =
+      'Yorick is inside Hamlet’s skull. There are no radio links and no separation between the brain and body.'
+  } else if (!hasBody) {
     headline = 'Disembodied'
     detail =
       'The processors are running with no body on the other end of the link. Experience, if any, continues without a point of view on the world.'

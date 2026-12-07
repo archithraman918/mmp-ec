@@ -26,21 +26,21 @@ const OPTIONS = [
     title: 'Where Hamlet goes, there goes Dennett',
     verdict: 'Refuted quickly',
     verdictColor: '#fb7185',
-    body: 'Dennett dismisses this with the familiar brain-transplant cases. If Tom and Dick swap brains, the person with Dick’s old body claims to be Tom and knows Tom’s life in intimate detail. The rule of thumb is that in a brain transplant you want to be the donor, not the recipient — which is why it is better described as a body transplant.',
+    body: 'A brain-transplant case puts pressure on this view. The person with the transplanted brain would remember the donor’s life and claim to be the donor.',
   },
   {
     id: '2',
     title: 'Where Yorick goes, there goes Dennett',
     verdict: 'Tempting, hard to feel',
     verdictColor: '#fbbf24',
-    body: 'He admits this begs the question against his own experience — he is plainly outside the vat, making guilty plans for lunch — but tests it with a legal fantasy. Suppose he flies to California, robs a bank and is caught. Is he tried in California where the robbery happened, or in Texas where “the brains of the outfit” were? Would California jail Hamlet while Yorick takes the waters in Texas? Would Texas jail Yorick while Hamlet catches the next boat to Rio? He concludes he would consider himself a free man either way: the state could relocate Yorick to Leavenworth and still fail to relocate him.',
+    body: 'This fits the location of thought, but not Dennett’s experience. He feels outside the vat. Moving or imprisoning the brain alone would not clearly move or imprison the person.',
   },
   {
     id: '3',
     title: 'Dennett is wherever he thinks he is',
     verdict: 'A step forward, with a catch',
     verdictColor: '#34d399',
-    body: 'Generalised: at any time a person has a point of view, the location of that point of view is fixed by its own content, and that is where the person is. The catch is that this makes you infallible about your own location, and people get lost. Dennett notes that being lost in the woods still leaves you “right here in the familiar surroundings of your own body” — and that there are worse plights, one of which he suspects he is in.',
+    body: 'This matches Dennett’s experience, but people can be mistaken about where they are. A point of view may matter without giving an infallible answer.',
   },
 ]
 
@@ -58,30 +58,24 @@ export default function Chapter3() {
     <div className="space-y-8">
       <Prose>
         <p>
-          Dennett is sitting on a folding chair, staring through plate glass at his own
-          brain. He thinks, reasonably enough, “Well, here I am, staring at my own
-          brain.” Then he stops, because as a physicalist he thinks that thought was
-          tokened somewhere inside the thing in the tank — so shouldn’t he have thought{' '}
-          <em>“Here I am, suspended in a bubbling fluid, being stared at by my own
-          eyes”</em>?
+          Dennett looks through the glass at his own brain. He naturally thinks, “Here I
+          am, looking at my brain.” But the physical process producing that thought is
+          inside the vat.
         </p>
-        <p>He tries. It will not take.</p>
+        <p>He tries to think “Here I am in the vat.” It does not feel right.</p>
       </Prose>
 
       <Stage
-        label="Interactive"
-        title="Aim a thought"
+        label="Try it"
+        title="Test the words “here” and “there”"
         aside={
           <p className="text-xs leading-relaxed text-slate-500">
-            Dennett ran exactly this diagnostic on himself, thinking “the sun is shining
-            over there” five times in rapid succession while mentally pointing somewhere
-            different each time.
+            Select several “there” targets. Then try “here in the vat.”
           </p>
         }
       >
         <p className="mb-4 text-sm leading-relaxed text-slate-400">
-          Click a target to try to mean it. Your “there” can go anywhere in the solar
-          system and then land on a freckle. See how far “here” gets.
+          Select a place and notice whether the thought is easy or difficult.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -123,23 +117,16 @@ export default function Chapter3() {
                   stared at by my own eyes.” No. It just doesn’t work.
                 </p>
                 <p className="text-slate-300">
-                  Closing his eyes seems to help, and he manages it perhaps for a
-                  fleeting instant — but he cannot be sure. And <em>that</em> is the
-                  unsettling part. Not the failure. The discovery that he could not tell
-                  whether he had succeeded.
+                  He may manage it for a moment, but he cannot tell whether he succeeded.
+                  That uncertainty is the important part.
                 </p>
                 <p className="text-slate-400">
-                  How do you know where you mean by “here” when you think “here”? Could
-                  you think you meant one place when in fact you meant another? Admitting
-                  that would untie one of the few remaining bonds of intimacy between a
-                  person and their own mental life.
+                  Can a person be unsure what place their own word “here” refers to?
                 </p>
               </div>
             ) : (
               <p className="text-slate-300">
-                That one lands without effort. A “there” can be lofted through the
-                farthest reaches of space in an instant and then aimed with pinpoint
-                accuracy at a freckle. Now try the last one.
+                “There” is easy to aim at many places. Now try “here in the vat.”
               </p>
             )}
           </motion.div>
@@ -149,16 +136,14 @@ export default function Chapter3() {
       {vatTried && (
         <Callout kind="warning" title="The dilemma this leaves">
           <p>
-            Either Dennett is doomed by sheer force of mental habit to think
-            systematically false indexical thoughts — every “here” he thinks is wrong —
-            or where a person is simply is not where their brain is. A physicalist has
-            to take one of these, and neither is comfortable.
+            Either Dennett’s sense of “here” is mistaken, or the person’s location does
+            not simply follow the brain’s location. The exercise does not decide which.
           </p>
         </Callout>
       )}
 
       <Stage
-        label="Interactive"
+        label="Try it"
         title="Switch perspective"
         aside={
           <div className="flex flex-wrap items-center gap-3">
@@ -196,8 +181,8 @@ export default function Chapter3() {
               </p>
               <p className="text-slate-300">
                 {firstPerson
-                  ? 'The world arrives through Hamlet’s eyes and ears. The brain you are looking at is the one producing this very experience, and it still feels like something you are looking at rather than something you are.'
-                  : 'From out here the picture is unambiguous: the processing is in the vat and the body is a remote terminal. Nothing in this diagram is puzzling. The puzzle only appears when you ask the system where it is.'}
+                  ? 'The world arrives through Hamlet’s eyes and ears. The brain still feels like something you are looking at.'
+                  : 'The diagram shows processing in the vat and a body connected by radio. It does not show where the person is.'}
               </p>
             </div>
             <div className="rounded-xl border border-slate-400/15 bg-slate-950/40 p-4">
@@ -205,20 +190,16 @@ export default function Chapter3() {
                 Why both views are needed
               </p>
               <p className="text-slate-300">
-                Dennett’s two examples make the point. The Cinerama viewer twisting in
-                his seat at roller-coaster footage undergoes an illusory shift. But
-                workers handling dangerous material through feedback-controlled
-                mechanical arms feel the heft and slipperiness of the containers in
-                their metal fingers, know perfectly well where they are standing, and
-                can flip the felt perspective in and out of the chamber like a Necker
-                cube. They are not fooled, and the shift is real.
+                The outside view shows where the parts are. The inside view shows where
+                experience seems centered. We need both descriptions, but they answer
+                different questions.
               </p>
             </div>
           </div>
         </div>
       </Stage>
 
-      <Stage label="The three candidate answers" title="Dennett makes a list">
+      <Stage label="Compare" title="Three possible answers">
         <div className="space-y-2.5">
           {OPTIONS.map((o) => {
             const open = openOption === o.id
@@ -281,19 +262,14 @@ export default function Chapter3() {
         }}
         reveal={
           <p>
-            The exercise above is the structure of his argument in miniature. Reference
-            with “there” is effortless and flexible. Reference with “here” is anchored to
-            something that will not move just because you have learned a fact about your
-            own anatomy — and worse, you cannot audit it from the inside.
+            “There” is easy to aim. “Here” stays tied to Dennett’s point of view even
+            after he learns where his brain is.
           </p>
         }
         significance={
           <p>
-            This is why point of view cannot simply be legislated. Dennett notes that
-            had he practised before the operation, thinking himself into the vat might
-            now be second nature — and that the ease or difficulty of the exercise is
-            presumably independent of the truth about where his brain actually is. A
-            feeling that can be trained is not, by itself, evidence about metaphysics.
+            A feeling of location can matter without settling the physical or
+            philosophical question of where a person is.
           </p>
         }
       />
